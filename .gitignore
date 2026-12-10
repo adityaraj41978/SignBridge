@@ -1,0 +1,40 @@
+# Virtual environments
+.venv*/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS & IDE files
+.DS_Store
+.vscode/
+.idea/
+
+# Raw & processed datasets (too large for GitHub)
+isl_dataset/
+include_dataset/
+processed_data*/
+model_data*/
+
+# Archives & temporary downloads
+*.rar
+*.zip
+*.parquet
+*.mp4
+*.mov
+
+# Earlier experimental model checkpoints (keep trained_model_v8/)
+trained_model/
+trained_model_v1_mirror/
+trained_model_v2/
+trained_model_v3/
+trained_model_v4/
+trained_model_v5/
+trained_model_v6/
+trained_model_v7/
+
+# Personal calibration file (optional — remove this line if you want to share yours)
+trained_model_v8/personal_prototypes.npz

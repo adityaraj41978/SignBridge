@@ -1,0 +1,1216 @@
+from collections import deque
+import os
+import signal
+import socket
+import threading
+import time
+import webbrowser
+import cv2
+import numpy as np
+import tensorflow as tf
+import mediapipe as mp
+from mediapipe.tasks import python
+from mediapipe.tasks.python import vision
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse, StreamingResponse, JSONResponse
+import uvicorn
+
+from isl_grammar import format_isl_sentence
+from realtime_signbridge_v8 import (
+    MODEL_PATH, CLASS_MAP_PATH, PROTO_PATH, HAND_TASK_PATH, POSE_TASK_PATH,
+    WINDOW_SIZE, MIN_WINDOW_FRAMES, PREDICT_EVERY_N_FRAMES, CONSENSUS_COUNT,
+    COOLDOWN_SECONDS, END_SILENCE_SECONDS,
+    load_id_to_class, load_prototypes, extract_frame_45, draw_overlay,
+    resample_window_30, has_enough_motion, run_inference
+)
+
+app = FastAPI(title="SignBridge Web")
+stop_event = threading.Event()
+
+# --- Shared Thread-Safe State ---
+state_lock = threading.Lock()
+latest_jpeg: bytes | None = None
+vocab_list: list[str] = []
+app_state = {
+    "status": "STARTING",
+    "framing": "SHOW SHOULDERS",
+    "candidate": "Loading models...",
+    "glosses": [],
+    "english": "",
+    "history": [],
+    "last_confirmed": "",
+    "event_id": 0,
+    "vocab_count": 0,
+    "calibrated": [],
+}
+
+
+def get_local_ip() -> str:
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return ip
+    except Exception:
+        return "127.0.0.1"
+
+
+def camera_worker():
+    global latest_jpeg, vocab_list
+
+    id_to_class = load_id_to_class(CLASS_MAP_PATH)
+    vocab_list = sorted(id_to_class.values())
+    base_model = tf.keras.models.load_model(MODEL_PATH)
+    dense_layers = [l for l in base_model.layers if isinstance(l, tf.keras.layers.Dense)]
+    dual_model = tf.keras.Model(inputs=base_model.inputs, outputs=[base_model.output, dense_layers[-2].output])
+    _ = dual_model(np.zeros((1, 30, 96), dtype=np.float32), training=False)
+    protos = load_prototypes(PROTO_PATH)
+
+    with state_lock:
+        app_state["status"] = "READY"
+        app_state["candidate"] = "Raise hand(s) and sign..."
+        app_state["vocab_count"] = len(id_to_class)
+        app_state["calibrated"] = list(protos.keys())
+
+    hand_lm = vision.HandLandmarker.create_from_options(
+        vision.HandLandmarkerOptions(
+            base_options=python.BaseOptions(model_asset_path=HAND_TASK_PATH),
+            running_mode=vision.RunningMode.VIDEO,
+            num_hands=2,
+            min_hand_detection_confidence=0.5,
+            min_hand_presence_confidence=0.5,
+            min_tracking_confidence=0.5,
+        )
+    )
+    pose_lm = vision.PoseLandmarker.create_from_options(
+        vision.PoseLandmarkerOptions(
+            base_options=python.BaseOptions(model_asset_path=POSE_TASK_PATH),
+            running_mode=vision.RunningMode.VIDEO,
+            num_poses=1,
+            min_pose_detection_confidence=0.5,
+            min_pose_presence_confidence=0.5,
+            min_tracking_confidence=0.5,
+        )
+    )
+
+    cap = cv2.VideoCapture(0)
+    window_buf: deque[np.ndarray] = deque(maxlen=WINDOW_SIZE)
+    vote_history: deque[str] = deque(maxlen=CONSENSUS_COUNT)
+    frame_counter = 0
+    last_hand_time = 0.0
+    cooldown_until = 0.0
+    ema_pose = None
+    start_time = time.time()
+    last_ts_ms = -1
+
+    try:
+        while not stop_event.is_set():
+            ret, frame = cap.read()
+            if not ret:
+                time.sleep(0.03)
+                continue
+
+            rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            ts_ms = max(last_ts_ms + 1, int((time.time() - start_time) * 1000))
+            last_ts_ms = ts_ms
+
+            mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+            h_res = hand_lm.detect_for_video(mp_img, ts_ms)
+            p_res = pose_lm.detect_for_video(mp_img, ts_ms)
+
+            draw_overlay(frame, h_res, p_res)
+            display_frame = cv2.flip(frame, 1)
+            ok, buf = cv2.imencode(".jpg", display_frame, [cv2.IMWRITE_JPEG_QUALITY, 80])
+            if ok:
+                latest_jpeg = buf.tobytes()
+
+            frame_arr, hand_in_zone, sh_width, ema_pose = extract_frame_45(h_res, p_res, ema_pose)
+            now = time.time()
+            confirmed_word = None
+            cand_label = None
+
+            if hand_in_zone:
+                last_hand_time = now
+                window_buf.append(frame_arr)
+                frame_counter += 1
+
+                if now >= cooldown_until and len(window_buf) >= MIN_WINDOW_FRAMES and (frame_counter % PREDICT_EVERY_N_FRAMES == 0):
+                    seq_raw = resample_window_30(list(window_buf))
+                    if seq_raw is not None and has_enough_motion(seq_raw):
+                        cand, _, cand_label = run_inference(dual_model, seq_raw, id_to_class, protos)
+                        if cand:
+                            vote_history.append(cand)
+                            if len(vote_history) == CONSENSUS_COUNT and len(set(vote_history)) == 1:
+                                confirmed_word = cand
+                        else:
+                            vote_history.clear()
+            elif len(window_buf) > 0:
+                if now >= cooldown_until and (now - last_hand_time) >= END_SILENCE_SECONDS:
+                    seq_raw = resample_window_30(list(window_buf))
+                    if seq_raw is not None and has_enough_motion(seq_raw):
+                        cand, _, cand_label = run_inference(dual_model, seq_raw, id_to_class, protos)
+                        if cand:
+                            confirmed_word = cand
+                    window_buf.clear()
+                    vote_history.clear()
+
+            framing_msg = "FRAMING OK" if 0.12 <= sh_width <= 0.48 else ("SIT BACK SLIGHTLY" if sh_width > 0.48 else "SHOW SHOULDERS")
+            status_str = "COOLDOWN" if now < cooldown_until else ("LISTENING" if hand_in_zone else "READY")
+
+            with state_lock:
+                app_state["status"] = status_str
+                app_state["framing"] = framing_msg
+                if cand_label:
+                    app_state["candidate"] = cand_label
+                if confirmed_word:
+                    app_state["glosses"].append(confirmed_word)
+                    app_state["english"] = format_isl_sentence(app_state["glosses"])
+                    app_state["last_confirmed"] = confirmed_word
+                    app_state["event_id"] += 1
+                    app_state["candidate"] = f"Confirmed: {confirmed_word.upper()}"
+                    window_buf.clear()
+                    vote_history.clear()
+                    cooldown_until = now + COOLDOWN_SECONDS
+    finally:
+        cap.release()
+        hand_lm.close()
+        pose_lm.close()
+
+
+threading.Thread(target=camera_worker, daemon=True).start()
+
+
+def gen_mjpeg():
+    while not stop_event.is_set():
+        if latest_jpeg is not None:
+            yield (b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + latest_jpeg + b"\r\n")
+        time.sleep(0.03)
+
+
+@app.get("/video_feed")
+def video_feed():
+    return StreamingResponse(gen_mjpeg(), media_type="multipart/x-mixed-replace; boundary=frame")
+
+
+@app.get("/api/state")
+def get_state():
+    with state_lock:
+        return JSONResponse(app_state)
+
+
+@app.get("/api/vocab")
+def get_vocab():
+    return JSONResponse({"words": vocab_list})
+
+
+@app.post("/api/action/{cmd}")
+def handle_action(cmd: str):
+    with state_lock:
+        if cmd == "undo" and app_state["glosses"]:
+            app_state["glosses"].pop()
+            app_state["english"] = format_isl_sentence(app_state["glosses"])
+            app_state["candidate"] = "Removed last word."
+        elif cmd == "clear":
+            app_state["glosses"].clear()
+            app_state["english"] = ""
+            app_state["candidate"] = "Cleared."
+        elif cmd == "speak_refresh":
+            spoken = app_state["english"]
+            if spoken:
+                app_state["history"] = ([spoken] + app_state["history"])[:8]
+            app_state["glosses"].clear()
+            app_state["english"] = ""
+            app_state["candidate"] = f"Spoke: {spoken}" if spoken else "Nothing to speak."
+            return JSONResponse({"spoken": spoken, **app_state})
+        return JSONResponse(app_state)
+
+
+HTML_PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SignBridge — Real-Time ISL Studio</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-grad: radial-gradient(1200px 600px at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+                 radial-gradient(900px 500px at 90% 0%, rgba(99, 102, 241, 0.14), transparent 55%),
+                 #070b14;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #0f172a;
+      --surface-2: rgba(2, 6, 23, 0.65);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --indigo: #818cf8;
+      --gold: #fde047;
+      --green: #4ade80;
+      --warn: #fb923c;
+      --danger: #f87171;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1240px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #060b16;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      letter-spacing: 0.03em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .conn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      backdrop-filter: blur(12px);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    .dot.offline {
+      background: var(--danger);
+      box-shadow: 0 0 10px var(--danger);
+    }
+
+    .workspace {
+      width: 100%;
+      max-width: 1240px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .video-stage {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #020617;
+      aspect-ratio: 16 / 10;
+      border: 1.5px solid var(--border-strong);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .video-stage.is-listening {
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14), 0 12px 32px rgba(56, 189, 248, 0.18);
+    }
+    .video-stage.is-ready {
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+    .video-stage.is-cooldown {
+      border-color: rgba(251, 146, 60, 0.6);
+    }
+
+    .video-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: rgba(2, 6, 23, 0.74);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+    }
+
+    .hud-pill.ok { color: var(--green); border-color: rgba(74, 222, 128, 0.35); }
+    .hud-pill.warn { color: var(--warn); border-color: rgba(251, 146, 60, 0.4); }
+    .hud-pill.listen { color: var(--accent); border-color: rgba(56, 189, 248, 0.45); }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .hud-pill.listen .pulse-dot {
+      animation: pulse 1.1s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(1.45); }
+    }
+
+    .cand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .cand-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .cand-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .kbd-hints {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .kbd {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+    }
+
+    .english-card {
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.85), rgba(15, 23, 42, 0.85));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .english-card.flash {
+      border-color: rgba(253, 224, 71, 0.6);
+      box-shadow: 0 0 24px rgba(253, 224, 71, 0.14);
+    }
+
+    .english-text {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--gold);
+      word-break: break-word;
+    }
+
+    .english-text.placeholder {
+      color: #64748b;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .gloss-strip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      min-height: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .gloss-chip {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .gloss-empty {
+      color: #64748b;
+      font-size: 0.86rem;
+    }
+
+    .speech-bar {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .speech-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #1e293b;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 2px;
+      top: 2px;
+      background: #cbd5e1;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider {
+      background: rgba(56, 189, 248, 0.28);
+      border-color: var(--accent);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(18px);
+      background: var(--accent);
+    }
+
+    .voice-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input[type="range"] {
+      background: #0b1120;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .rate-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .rate-box input[type="range"] {
+      width: 72px;
+      padding: 0;
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.18s ease, border-color 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.75);
+      border-color: var(--border);
+      color: #e2e8f0;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+    .btn-ghost:hover { border-color: var(--border-strong); background: rgba(51, 65, 85, 0.75); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #4f46e5 100%);
+      color: white;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: rgba(51, 65, 85, 0.9); }
+
+    .btn-danger {
+      background: rgba(127, 29, 29, 0.45);
+      border-color: rgba(248, 113, 113, 0.3);
+      color: #fecaca;
+    }
+    .btn-danger:hover { background: rgba(153, 27, 27, 0.65); }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 132px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .history-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal {
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 82dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 14px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .modal input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: #020617;
+      color: var(--text);
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .modal input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .word-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .word-chip {
+      background: #0b1222;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .word-chip:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--text);
+    }
+    .word-chip.cal {
+      border-color: rgba(74, 222, 128, 0.4);
+      color: #bbf7d0;
+    }
+
+    @media (max-width: 900px) {
+      body { padding: 12px; }
+      .workspace { grid-template-columns: 1fr; gap: 14px; }
+      .panel { padding: 14px; }
+      .english-text { font-size: 1.25rem; }
+      .controls { grid-template-columns: 1fr; }
+      .kbd-hints { display: none; }
+      .voice-controls { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">SB</div>
+      <div class="brand-text">
+        <h1>SignBridge <span class="brand-tag">ISL → English • V8</span></h1>
+        <div class="brand-sub">Isolated-sign recognition with rule-based English grammar</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="conn-badge">
+        <span class="dot" id="connDot"></span>
+        <span id="vocabBadge">Connecting...</span>
+      </div>
+      <button class="btn-secondary" style="padding:8px 14px;font-size:0.84rem;" onclick="openDict()">
+        Dictionary
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel">
+      <div class="video-stage is-ready" id="videoStage">
+        <img src="/video_feed" alt="Live Webcam Feed" />
+        <div class="hud-top">
+          <span class="hud-pill ok" id="statusPill"><span class="pulse-dot"></span><span id="statusText">READY</span></span>
+          <span class="hud-pill warn" id="framingPill">SHOW SHOULDERS</span>
+        </div>
+      </div>
+
+      <div class="cand-bar">
+        <div>
+          <div class="cand-label">Live Recognition</div>
+          <div class="cand-value" id="candText">Waiting for camera...</div>
+        </div>
+        <div class="kbd-hints">
+          <span class="kbd">S Speak</span>
+          <span class="kbd">Z Undo</span>
+          <span class="kbd">C Clear</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div>
+        <div class="section-head">
+          <span class="section-title">Translated English</span>
+          <button class="btn-ghost" id="copyBtn" onclick="copySentence()">Copy</button>
+        </div>
+        <div class="english-card" id="englishCard">
+          <div class="english-text placeholder" id="englishBox">Sign a word to begin...</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span class="section-title">Recognized ISL Glosses</span>
+        </div>
+        <div class="gloss-strip" id="glossBox">
+          <span class="gloss-empty">No signs captured yet</span>
+        </div>
+      </div>
+
+      <div class="speech-bar">
+        <div class="speech-row">
+          <label class="switch-wrap">
+            <span class="switch">
+              <input type="checkbox" id="autoSpeak" checked />
+              <span class="slider"></span>
+            </span>
+            Auto-speak each confirmed word
+          </label>
+          <div class="rate-box">
+            <span>Speed</span>
+            <input type="range" id="rateSlider" min="0.8" max="1.4" step="0.1" value="1.0" oninput="document.getElementById('rateVal').textContent=this.value+'x'" />
+            <span id="rateVal">1.0x</span>
+          </div>
+        </div>
+        <div class="voice-controls">
+          <select id="voiceSelect" aria-label="Speech Voice">
+            <option value="">Default System Voice</option>
+          </select>
+          <button class="btn-ghost" onclick="testVoice()">Test Audio</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <span class="section-title">Recent Spoken Sentences</span>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="gloss-empty">No sentences spoken yet.</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-primary" onclick="speakAndRefresh()">Speak &amp; Refresh (S)</button>
+        <button class="btn-secondary" onclick="sendAction('undo')">Undo (Z)</button>
+        <button class="btn-danger" onclick="sendAction('clear')">Clear (C)</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="dictModal" onclick="if(event.target===this)closeDict()">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <strong style="font-size:1.08rem;">Supported ISL Signs</strong>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">Click any word to hear it spoken aloud</div>
+        </div>
+        <button class="btn-secondary" style="padding:7px 14px;font-size:0.84rem;" onclick="closeDict()">Close</button>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="tab-btn active" id="tabAll" onclick="setDictFilter('all')">All Words</button>
+        <button class="tab-btn" id="tabCal" onclick="setDictFilter('cal')">Calibrated Only</button>
+      </div>
+
+      <input type="text" id="dictSearch" placeholder="Search signs (e.g. hello, thankyou, hospital, water)..." oninput="renderDict()" />
+      <div class="word-grid" id="wordGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    let lastEventId = 0;
+    let allWords = [];
+    let calibratedSet = new Set();
+    let dictFilter = "all";
+    let currentEnglish = "";
+    let voices = [];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      voices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith("en"));
+      const sel = document.getElementById("voiceSelect");
+      const prev = sel.value;
+      sel.innerHTML = '<option value="">Default System Voice</option>' +
+        voices.map((v, idx) => `<option value="${idx}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join("");
+      if (prev) sel.value = prev;
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text) {
+      if (!text || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const selIdx = document.getElementById("voiceSelect").value;
+      if (selIdx !== "" && voices[Number(selIdx)]) {
+        utter.voice = voices[Number(selIdx)];
+      }
+      utter.rate = parseFloat(document.getElementById("rateSlider").value) || 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function testVoice() {
+      speakText("SignBridge audio is ready.");
+    }
+
+    async function copySentence() {
+      if (!currentEnglish) return;
+      try {
+        await navigator.clipboard.writeText(currentEnglish);
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+      } catch (e) {}
+    }
+
+    async function openDict() {
+      document.getElementById("dictModal").style.display = "grid";
+      if (!allWords.length) {
+        const res = await fetch("/api/vocab");
+        allWords = (await res.json()).words || [];
+      }
+      renderDict();
+      document.getElementById("dictSearch").focus();
+    }
+
+    function closeDict() {
+      document.getElementById("dictModal").style.display = "none";
+    }
+
+    function setDictFilter(mode) {
+      dictFilter = mode;
+      document.getElementById("tabAll").classList.toggle("active", mode === "all");
+      document.getElementById("tabCal").classList.toggle("active", mode === "cal");
+      renderDict();
+    }
+
+    function renderDict() {
+      const q = document.getElementById("dictSearch").value.trim().toLowerCase();
+      const filtered = allWords.filter(w => {
+        if (dictFilter === "cal" && !calibratedSet.has(w)) return false;
+        return w.toLowerCase().includes(q);
+      });
+      const grid = document.getElementById("wordGrid");
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="gloss-empty">No matching signs found.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(w => {
+        const isCal = calibratedSet.has(w);
+        return `<span class="word-chip ${isCal ? "cal" : ""}" data-word="${escapeHtml(w)}">${escapeHtml(w)}${isCal ? " ★" : ""}</span>`;
+      }).join("");
+    }
+
+    document.getElementById("wordGrid").addEventListener("click", (e) => {
+      const chip = e.target.closest(".word-chip");
+      if (chip && chip.dataset.word) speakText(chip.dataset.word);
+    });
+
+    document.getElementById("historyList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-speak]");
+      if (btn) speakText(btn.dataset.speak);
+    });
+
+    async function sendAction(cmd) {
+      const res = await fetch(`/api/action/${cmd}`, { method: "POST" });
+      updateUI(await res.json());
+    }
+
+    async function speakAndRefresh() {
+      const res = await fetch("/api/action/speak_refresh", { method: "POST" });
+      const data = await res.json();
+      if (data.spoken) speakText(data.spoken);
+      updateUI(data);
+    }
+
+    function updateUI(data) {
+      document.getElementById("connDot").classList.remove("offline");
+      calibratedSet = new Set(data.calibrated || []);
+      const calCount = calibratedSet.size;
+      document.getElementById("vocabBadge").textContent = `${data.vocab_count} Words • ${calCount} Calibrated`;
+
+      const stage = document.getElementById("videoStage");
+      const sp = document.getElementById("statusPill");
+      document.getElementById("statusText").textContent = data.status;
+
+      if (data.status === "LISTENING") {
+        sp.className = "hud-pill listen";
+        stage.className = "video-stage is-listening";
+      } else if (data.status === "COOLDOWN") {
+        sp.className = "hud-pill warn";
+        stage.className = "video-stage is-cooldown";
+      } else {
+        sp.className = "hud-pill ok";
+        stage.className = "video-stage is-ready";
+      }
+
+      const fp = document.getElementById("framingPill");
+      fp.textContent = data.framing;
+      fp.className = "hud-pill " + (data.framing === "FRAMING OK" ? "ok" : "warn");
+
+      document.getElementById("candText").textContent = data.candidate;
+
+      const gb = document.getElementById("glossBox");
+      gb.innerHTML = data.glosses.length
+        ? data.glosses.map(g => `<span class="gloss-chip">${escapeHtml(g)}</span>`).join("")
+        : '<span class="gloss-empty">No signs captured yet</span>';
+
+      currentEnglish = data.english || "";
+      const eb = document.getElementById("englishBox");
+      if (currentEnglish) {
+        eb.textContent = currentEnglish;
+        eb.classList.remove("placeholder");
+      } else {
+        eb.textContent = "Sign a word to begin...";
+        eb.classList.add("placeholder");
+      }
+
+      const hl = document.getElementById("historyList");
+      hl.innerHTML = data.history.length
+        ? data.history.map(s => `
+            <div class="history-item">
+              <span>${escapeHtml(s)}</span>
+              <div class="history-actions">
+                <button class="btn-ghost" data-speak="${escapeHtml(s)}" title="Speak again">🔊</button>
+              </div>
+            </div>`).join("")
+        : '<div class="gloss-empty">No sentences spoken yet.</div>';
+
+      if (data.event_id > lastEventId) {
+        lastEventId = data.event_id;
+        const card = document.getElementById("englishCard");
+        card.classList.add("flash");
+        setTimeout(() => card.classList.remove("flash"), 450);
+        if (document.getElementById("autoSpeak").checked && data.last_confirmed) {
+          speakText(data.last_confirmed);
+        }
+      }
+    }
+
+    async function pollState() {
+      try {
+        const res = await fetch("/api/state");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        updateUI(await res.json());
+      } catch (e) {
+        document.getElementById("connDot").classList.add("offline");
+      } finally {
+        setTimeout(pollState, 150);
+      }
+    }
+    pollState();
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDict();
+        return;
+      }
+      if (document.getElementById("dictModal").style.display === "grid") return;
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (k === "s") speakAndRefresh();
+      else if (k === "z") sendAction("undo");
+      else if (k === "c") sendAction("clear");
+    });
+  </script>
+</body>
+</html>
+"""
+
+
+@app.get("/", response_class=HTMLResponse)
+def index():
+    return HTML_PAGE
+
+
+def handle_exit(sig, frame):
+    stop_event.set()
+    os._exit(0)
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGINT, handle_exit)
+    ip = get_local_ip()
+    print(f"\nSignBridge Web App running at:")
+    print(f"  Mac:   http://127.0.0.1:8000")
+    print(f"  Phone: http://{ip}:8000  (same Wi-Fi)\n")
+    timer = threading.Timer(1.2, lambda: webbrowser.open("http://127.0.0.1:8000"))
+    timer.daemon = True
+    timer.start()
+    uvicorn.run(app, host="0.0.0.0", port=8000)

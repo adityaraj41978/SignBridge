@@ -1,0 +1,643 @@
+video,word,original_label,source,signer,fps,duration,license,review_status
+isl_dataset/write/write__ISLRTC_dictionary__00641__Write.mp4,write,Write,ISLRTC_dictionary,islrtc_dict,25.0,3.52,Government open data / check data.gov.in,accepted
+isl_dataset/write/write__CISLR__00051__UFePdoNR_KM.mp4,write,write,CISLR,action,25.0,3.52,research (see HF card),accepted
+isl_dataset/write/write__CISLR__00042__Qt7PxYKRi7c_1.mp4,write,write,CISLR,action,25.0,3.0,research (see HF card),accepted
+isl_dataset/brother/brother__CISLR__00050__UDcg2skGRXM_1.mp4,brother,brother,CISLR,relation,30.0,5.5,research (see HF card),accepted
+isl_dataset/brother/brother__CISLR__00071__pcz5j3TcyEs_1.mp4,brother,brother,CISLR,relation,30.0,6.0,research (see HF card),accepted
+isl_dataset/brother/brother__CISLR__00077__yMqhsoFHB_Q_1.mp4,brother,brother,CISLR,relation,30.0,6.0,research (see HF card),accepted
+isl_dataset/home/home__CISLR__00008__3SRihi99gjc_1.mp4,home,home,CISLR,geography,30.0,4.0,research (see HF card),accepted
+isl_dataset/please/please__ISL500__00390__Please__session159__clip001.mp4,please,please,ISL500,User012,29.583333333333332,4.096,see HF card,accepted
+isl_dataset/please/please__ISL500__00417__Please__session130__clip003.mp4,please,please,ISL500,User013,29.583333333333332,4.721,see HF card,accepted
+isl_dataset/please/please__ISL500__00471__Please__session124__clip001.mp4,please,please,ISL500,User015,29.583333333333332,6.464,see HF card,accepted
+isl_dataset/please/please__ISL500__00336__Please__000001.mp4,please,please,ISL500,User010,29.583333333333332,5.712676,see HF card,accepted
+isl_dataset/please/please__ISL500__00093__Please__session104__clip016.mp4,please,please,ISL500,User001,29.583333333333332,5.419,see HF card,accepted
+isl_dataset/please/please__ISL500__00147__Please__session111__clip009.mp4,please,please,ISL500,User003,29.583333333333332,6.363,see HF card,accepted
+isl_dataset/please/please__CISLR__00075__vMbLDoCayk8.mp4,please,please,CISLR,action,25.0,3.88,research (see HF card),accepted
+isl_dataset/please/please__ISL500__00174__Please__session107__clip001.mp4,please,please,ISL500,User004,29.583333333333332,2.523,see HF card,accepted
+isl_dataset/please/please__ISL500__00255__Please__000001__c545daf6-s141-010_Please.mp4,please,please,ISL500,User007,29.583333333333332,5.002817,see HF card,accepted
+isl_dataset/please/please__ISL500__00201__Please__session117__clip014.mp4,please,please,ISL500,User005,29.583333333333332,5.024,see HF card,accepted
+isl_dataset/please/please__ISL500__00363__Please__session135__clip022.mp4,please,please,ISL500,User011,29.583333333333332,4.174,see HF card,accepted
+isl_dataset/please/please__ISL500__00444__Please__session133__clip003.mp4,please,please,ISL500,User014,29.583333333333332,3.307,see HF card,accepted
+isl_dataset/please/please__CISLR__00073__vAW9QDnXLrE.mp4,please,please,CISLR,action,25.0,3.36,research (see HF card),accepted
+isl_dataset/please/please__ISL500__00282__Please__000001.mp4,please,please,ISL500,User008,29.583333333333332,4.858,see HF card,accepted
+isl_dataset/please/please__ISL500__00228__Please__session105__clip001.mp4,please,please,ISL500,User006,29.583333333333332,5.639,see HF card,accepted
+isl_dataset/please/please__CISLR__00065__iGDJKo1-w5k.mp4,please,please,CISLR,action,25.0,3.32,research (see HF card),accepted
+isl_dataset/please/please__ISL500__00309__Please__000001.mp4,please,please,ISL500,User009,29.583333333333332,3.887324,see HF card,accepted
+isl_dataset/please/please__ISL500__00120__Please__session106__clip004.mp4,please,please,ISL500,User002,29.583333333333332,2.84,see HF card,accepted
+isl_dataset/friend/friend__ISL500__00247__Friend__000001__c545daf6-s103-008_Friend.mp4,friend,friend,ISL500,User007,29.583333333333332,5.273239,see HF card,accepted
+isl_dataset/friend/friend__ISL500__00355__Friend__session182__clip000.mp4,friend,friend,ISL500,User011,29.583333333333332,4.223,see HF card,accepted
+isl_dataset/friend/friend__ISL500__00112__Friend__session162__clip025.mp4,friend,friend,ISL500,User002,29.583333333333332,2.52,see HF card,accepted
+isl_dataset/friend/friend__ISL500__00301__Friend__000001.mp4,friend,friend,ISL500,User009,29.583333333333332,3.076056,see HF card,accepted
+isl_dataset/friend/friend__INCLUDE__00547__MVI_3827.mp4,friend,friend,INCLUDE,include_MVI_3827,25.0,2.36,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00546__MVI_3826.mp4,friend,friend,INCLUDE,include_MVI_3826,25.0,2.44,CC-BY-4.0,accepted
+isl_dataset/friend/friend__ISL500__00139__Friend__session104__clip030.mp4,friend,friend,ISL500,User003,29.583333333333332,6.098,see HF card,accepted
+isl_dataset/friend/friend__INCLUDE__00557__MVI_4998.mp4,friend,friend,INCLUDE,include_MVI_4998,25.0,1.92,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00562__MVI_5299.mp4,friend,friend,INCLUDE,include_MVI_5299,25.0,1.96,CC-BY-4.0,accepted
+isl_dataset/friend/friend__ISL500__00085__Friend__session108__clip021.mp4,friend,friend,ISL500,User001,29.583333333333332,5.295,see HF card,accepted
+isl_dataset/friend/friend__ISL500__00166__Friend__session10__clip007.mp4,friend,friend,ISL500,User004,29.583333333333332,3.962,see HF card,accepted
+isl_dataset/friend/friend__INCLUDE__00549__MVI_3975.mp4,friend,friend,INCLUDE,include_MVI_3975,25.0,2.56,CC-BY-4.0,accepted
+isl_dataset/friend/friend__CISLR__00026__HiKegjOx1kw.mp4,friend,friend,CISLR,relation,30.0,9.633333,research (see HF card),accepted
+isl_dataset/friend/friend__INCLUDE__00558__MVI_4999.mp4,friend,friend,INCLUDE,include_MVI_4999,25.0,1.84,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00565__MVI_8648.mp4,friend,friend,INCLUDE,include_MVI_8648,25.0,2.36,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00555__MVI_4246.mp4,friend,friend,INCLUDE,include_MVI_4246,25.0,2.44,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00553__MVI_4123.mp4,friend,friend,INCLUDE,include_MVI_4123,25.0,2.04,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00552__MVI_4122.mp4,friend,friend,INCLUDE,include_MVI_4122,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00556__MVI_4997.mp4,friend,friend,INCLUDE,include_MVI_4997,25.0,1.84,CC-BY-4.0,accepted
+isl_dataset/friend/friend__ISL500__00382__Friend__session319__clip006.mp4,friend,friend,ISL500,User012,29.583333333333332,5.354,see HF card,accepted
+isl_dataset/friend/friend__CISLR__00078__z2B7VrBSA5c.mp4,friend,friend,CISLR,relation,25.0,4.56,research (see HF card),accepted
+isl_dataset/friend/friend__ISL500__00220__Friend__session104__clip020.mp4,friend,friend,ISL500,User006,29.583333333333332,5.244,see HF card,accepted
+isl_dataset/friend/friend__INCLUDE__00559__MVI_5145.mp4,friend,friend,INCLUDE,include_MVI_5145,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00548__MVI_3828.mp4,friend,friend,INCLUDE,include_MVI_3828,25.0,2.44,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00563__MVI_5300.mp4,friend,friend,INCLUDE,include_MVI_5300,25.0,2.08,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00561__MVI_5147.mp4,friend,friend,INCLUDE,include_MVI_5147,25.0,2.16,CC-BY-4.0,accepted
+isl_dataset/friend/friend__ISL500__00409__Friend__session296__clip001.mp4,friend,friend,ISL500,User013,29.583333333333332,5.599,see HF card,accepted
+isl_dataset/friend/friend__ISL500__00193__Friend__session165__clip015.mp4,friend,friend,ISL500,User005,29.583333333333332,4.798,see HF card,accepted
+isl_dataset/friend/friend__INCLUDE__00560__MVI_5146.mp4,friend,friend,INCLUDE,include_MVI_5146,25.0,2.32,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00564__MVI_5301.mp4,friend,friend,INCLUDE,include_MVI_5301,25.0,2.48,CC-BY-4.0,accepted
+isl_dataset/friend/friend__ISL500__00436__Friend__session117__clip005.mp4,friend,friend,ISL500,User014,29.583333333333332,4.308,see HF card,accepted
+isl_dataset/friend/friend__CISLR__00020__ElXP4DjT3H8_1.mp4,friend,friend,CISLR,relation,30.0,4.5,research (see HF card),accepted
+isl_dataset/friend/friend__ISL500__00274__Friend__session102__clip013.mp4,friend,friend,ISL500,User008,29.583333333333332,2.541,see HF card,accepted
+isl_dataset/friend/friend__INCLUDE__00554__MVI_4124.mp4,friend,friend,INCLUDE,include_MVI_4124,25.0,2.2,CC-BY-4.0,accepted
+isl_dataset/friend/friend__ISL500__00463__Friend__session120__clip025.mp4,friend,friend,ISL500,User015,29.583333333333332,6.222,see HF card,accepted
+isl_dataset/friend/friend__ISL500__00328__Friend__000001.mp4,friend,friend,ISL500,User010,29.583333333333332,4.698592,see HF card,accepted
+isl_dataset/friend/friend__INCLUDE__00551__MVI_3977.mp4,friend,friend,INCLUDE,include_MVI_3977,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/friend/friend__INCLUDE__00550__MVI_3976.mp4,friend,friend,INCLUDE,include_MVI_3976,25.0,2.88,CC-BY-4.0,accepted
+isl_dataset/he/he__ISL500__00332__He__000001.mp4,he,he,ISL500,User010,29.583333333333332,4.698592,see HF card,accepted
+isl_dataset/he/he__ISL500__00440__He__session133__clip019.mp4,he,he,ISL500,User014,29.583333333333332,3.553,see HF card,accepted
+isl_dataset/he/he__ISL500__00278__He__session133__clip006.mp4,he,he,ISL500,User008,29.583333333333332,3.53,see HF card,accepted
+isl_dataset/he/he__ISL500__00143__He__session10__clip027.mp4,he,he,ISL500,User003,29.583333333333332,9.447,see HF card,accepted
+isl_dataset/he/he__ISL500__00251__He__000001__c545daf6-s113-008_He.mp4,he,he,ISL500,User007,29.583333333333332,4.664789,see HF card,accepted
+isl_dataset/he/he__ISL500__00089__He__session119__clip000.mp4,he,he,ISL500,User001,90000.0,5.058,see HF card,accepted
+isl_dataset/he/he__ISL500__00386__He__session105__clip002.mp4,he,he,ISL500,User012,29.583333333333332,3.867,see HF card,accepted
+isl_dataset/he/he__ISL500__00170__He__session112__clip014.mp4,he,he,ISL500,User004,29.583333333333332,3.132,see HF card,accepted
+isl_dataset/he/he__ISL500__00413__He__session279__clip002.mp4,he,he,ISL500,User013,30.0,4.564,see HF card,accepted
+isl_dataset/he/he__ISL500__00305__He__000001.mp4,he,he,ISL500,User009,29.583333333333332,3.887324,see HF card,accepted
+isl_dataset/he/he__ISL500__00467__He__session125__clip001.mp4,he,he,ISL500,User015,29.583333333333332,6.631,see HF card,accepted
+isl_dataset/he/he__ISL500__00359__He__session179__clip002.mp4,he,he,ISL500,User011,29.583333333333332,3.599,see HF card,accepted
+isl_dataset/he/he__ISL500__00224__He__session104__clip013.mp4,he,he,ISL500,User006,29.583333333333332,5.93,see HF card,accepted
+isl_dataset/he/he__CISLR__00068__lLd__AgPs98.mp4,he,he,CISLR,language,25.0,2.96,research (see HF card),accepted
+isl_dataset/he/he__CISLR__00043__Qu5KH6X5dd8_1.mp4,he,he,CISLR,language,25.0,3.52,research (see HF card),accepted
+isl_dataset/he/he__ISL500__00116__He__session161__clip017.mp4,he,he,ISL500,User002,29.583333333333332,2.275,see HF card,accepted
+isl_dataset/he/he__ISL500__00197__He__session156__clip029.mp4,he,he,ISL500,User005,29.583333333333332,5.075,see HF card,accepted
+isl_dataset/father/father__ISL500__00164__Father__session112__clip027.mp4,father,father,ISL500,User004,29.583333333333332,3.353,see HF card,accepted
+isl_dataset/father/father__ISL500__00245__Father__000001__c545daf6-s099-013_Father.mp4,father,father,ISL500,User007,29.583333333333332,5.847887,see HF card,accepted
+isl_dataset/father/father__ISL500__00083__Father__session123__clip000.mp4,father,father,ISL500,User001,29.583333333333332,4.56,see HF card,accepted
+isl_dataset/father/father__ISL500__00353__Father__session195__clip013.mp4,father,father,ISL500,User011,29.583333333333332,3.397,see HF card,accepted
+isl_dataset/father/father__ISL500__00137__Father__session171__clip018.mp4,father,father,ISL500,User003,29.583333333333332,6.132,see HF card,accepted
+isl_dataset/father/father__ISL500__00326__Father__000001.mp4,father,father,ISL500,User010,29.583333333333332,4.867606,see HF card,accepted
+isl_dataset/father/father__ISL500__00299__Father__000001.mp4,father,father,ISL500,User009,29.666666666666668,5.292135,see HF card,accepted
+isl_dataset/father/father__ISL500__00380__Father__session231__clip012.mp4,father,father,ISL500,User012,29.583333333333332,3.528,see HF card,accepted
+isl_dataset/father/father__ISL500__00110__Father__session164__clip028.mp4,father,father,ISL500,User002,29.583333333333332,2.223,see HF card,accepted
+isl_dataset/father/father__ISL500__00218__Father__session128__clip022.mp4,father,father,ISL500,User006,29.583333333333332,5.235,see HF card,accepted
+isl_dataset/father/father__ISL500__00272__Father__000001.mp4,father,father,ISL500,User008,29.583333333333332,3.477,see HF card,accepted
+isl_dataset/father/father__ISL500__00407__Father__session188__clip013.mp4,father,father,ISL500,User013,29.583333333333332,2.727,see HF card,accepted
+isl_dataset/father/father__ISL500__00461__Father__session152__clip031.mp4,father,father,ISL500,User015,29.583333333333332,3.449,see HF card,accepted
+isl_dataset/father/father__ISL500__00434__Father__session157__clip032.mp4,father,father,ISL500,User014,29.583333333333332,2.254,see HF card,accepted
+isl_dataset/father/father__CISLR__00024__Gm2HCSz7Jqg_1.mp4,father,father,CISLR,relation,30.0,4.5,research (see HF card),accepted
+isl_dataset/father/father__ISL500__00191__Father__session121__clip018.mp4,father,father,ISL500,User005,29.583333333333332,4.676,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00366__Sister__session109__clip000.mp4,sister,sister,ISL500,User011,29.583333333333332,5.037,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00474__Sister__session120__clip024.mp4,sister,sister,ISL500,User015,29.583333333333332,6.103,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00204__Sister__session144__clip013.mp4,sister,sister,ISL500,User005,29.583333333333332,4.079,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00393__Sister__session173__clip001.mp4,sister,sister,ISL500,User012,29.583333333333332,3.264,see HF card,accepted
+isl_dataset/sister/sister__CISLR__00066__jWWLAybE8C8_1.mp4,sister,sister,CISLR,relation,30.0,5.5,research (see HF card),accepted
+isl_dataset/sister/sister__ISL500__00150__Sister__session104__clip029.mp4,sister,sister,ISL500,User003,29.583333333333332,7.201,see HF card,accepted
+isl_dataset/sister/sister__CISLR__00045__Rj6pX9wzxqA_1.mp4,sister,sister,CISLR,relation,30.0,6.0,research (see HF card),accepted
+isl_dataset/sister/sister__ISL500__00420__Sister__session146__clip001.mp4,sister,sister,ISL500,User013,29.583333333333332,5.609,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00231__Sister__session144__clip013.mp4,sister,sister,ISL500,User006,90000.0,5.793,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00258__Sister__000001__c545daf6-s154-001_Sister.mp4,sister,sister,ISL500,User007,29.583333333333332,5.374648,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00339__Sister__000001.mp4,sister,sister,ISL500,User010,29.583333333333332,5.104225,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00123__Sister__session120__clip001.mp4,sister,sister,ISL500,User002,29.583333333333332,3.839,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00177__Sister__session108__clip018.mp4,sister,sister,ISL500,User004,29.583333333333332,3.264,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00285__Sister__000001.mp4,sister,sister,ISL500,User008,29.583333333333332,3.677,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00096__Sister__session100__clip016.mp4,sister,sister,ISL500,User001,29.583333333333332,5.934,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00447__Sister__session117__clip004.mp4,sister,sister,ISL500,User014,29.583333333333332,4.488,see HF card,accepted
+isl_dataset/sister/sister__ISL500__00312__Sister__000001.mp4,sister,sister,ISL500,User009,29.583333333333332,4.225352,see HF card,accepted
+isl_dataset/go/go__ISL500__00113__Go__session160__clip026.mp4,go,go,ISL500,User002,29.583333333333332,2.062,see HF card,accepted
+isl_dataset/go/go__ISL500__00329__Go__000001.mp4,go,go,ISL500,User010,29.583333333333332,4.157746,see HF card,accepted
+isl_dataset/go/go__ISL500__00383__Go__session305__clip001.mp4,go,go,ISL500,User012,29.583333333333332,4.061,see HF card,accepted
+isl_dataset/go/go__ISL500__00086__Go__session118__clip011.mp4,go,go,ISL500,User001,29.583333333333332,5.465,see HF card,accepted
+isl_dataset/go/go__ISL500__00410__Go__session264__clip001.mp4,go,go,ISL500,User013,29.333333333333332,3.926,see HF card,accepted
+isl_dataset/go/go__ISL500__00194__Go__session160__clip002.mp4,go,go,ISL500,User005,29.583333333333332,3.966,see HF card,accepted
+isl_dataset/go/go__ISL500__00275__Go__session109__clip000.mp4,go,go,ISL500,User008,29.583333333333332,2.555,see HF card,accepted
+isl_dataset/go/go__ISL500__00167__Go__session103__clip023.mp4,go,go,ISL500,User004,29.583333333333332,2.48,see HF card,accepted
+isl_dataset/go/go__CISLR__00039__PQoocuBF2f8_1.mp4,go,go,CISLR,process,25.0,2.52,research (see HF card),accepted
+isl_dataset/go/go__ISL500__00140__Go__session10__clip004.mp4,go,go,ISL500,User003,29.583333333333332,7.416,see HF card,accepted
+isl_dataset/go/go__ISL500__00302__Go__000001.mp4,go,go,ISL500,User009,29.666666666666668,4.58427,see HF card,accepted
+isl_dataset/go/go__ISL500__00464__Go__session159__clip029.mp4,go,go,ISL500,User015,29.583333333333332,3.221,see HF card,accepted
+isl_dataset/go/go__ISL500__00437__Go__session168__clip001.mp4,go,go,ISL500,User014,29.583333333333332,2.296,see HF card,accepted
+isl_dataset/go/go__CISLR__00046__RqddJENqoOY.mp4,go,go,CISLR,process,25.0,2.92,research (see HF card),accepted
+isl_dataset/go/go__ISL500__00221__Go__session109__clip032.mp4,go,go,ISL500,User006,29.583333333333332,4.868,see HF card,accepted
+isl_dataset/go/go__ISL500__00248__Go__000001__c545daf6-s108-001_Go.mp4,go,go,ISL500,User007,29.583333333333332,4.56338,see HF card,accepted
+isl_dataset/go/go__ISL500__00356__Go__session178__clip004.mp4,go,go,ISL500,User011,29.583333333333332,3.672,see HF card,accepted
+isl_dataset/thank_you/thank_you__ISL500__00209__Thankyou__session101__clip015.mp4,thank you,thank you,ISL500,User005,29.583333333333332,5.147,see HF card,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00614__MVI_0060_.mp4,thank you,thank you,INCLUDE,include_MVI_0060_,25.0,3.24,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__CISLR__00027__IRmlHHtW_Q0_1.mp4,thank you,thank you,CISLR,gesture,30.0,3.0,research (see HF card),accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00624__MVI_9951.mp4,thank you,thank you,INCLUDE,include_MVI_9951,25.0,2.16,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00615__MVI_0061.mp4,thank you,thank you,INCLUDE,include_MVI_0061,25.0,3.28,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__CISLR__00054__W_qFjH-GKzA_1.mp4,thank you,thank you,CISLR,gesture,30.0,3.0,research (see HF card),accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00625__MVI_9984.mp4,thank you,thank you,INCLUDE,include_MVI_9984,25.0,2.44,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00613__MVI_0060.mp4,thank you,thank you,INCLUDE,include_MVI_0060,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__ISL500__00128__Thankyou__session128__clip004.mp4,thank you,thank you,ISL500,User002,29.583333333333332,4.162,see HF card,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00623__MVI_9950.mp4,thank you,thank you,INCLUDE,include_MVI_9950,25.0,2.08,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__ISL500__00263__Thankyou__000001__c545daf6-s159-003_Thankyou.mp4,thank you,thank you,ISL500,User007,29.583333333333332,5.002817,see HF card,accepted
+isl_dataset/thank_you/thank_you__ISL500__00452__Thankyou__session121__clip014.mp4,thank you,thank you,ISL500,User014,29.583333333333332,3.757,see HF card,accepted
+isl_dataset/thank_you/thank_you__ISL500__00155__Thankyou__session106__clip006.mp4,thank you,thank you,ISL500,User003,29.583333333333332,5.573,see HF card,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00626__MVI_9985.mp4,thank you,thank you,INCLUDE,include_MVI_9985,25.0,2.68,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00608__MVI_0006.mp4,thank you,thank you,INCLUDE,include_MVI_0006,25.0,2.12,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00609__MVI_0007.mp4,thank you,thank you,INCLUDE,include_MVI_0007,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__ISL500__00101__Thankyou__session122__clip016.mp4,thank you,thank you,ISL500,User001,29.583333333333332,4.858,see HF card,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00619__MVI_0112.mp4,thank you,thank you,INCLUDE,include_MVI_0112,25.0,3.0,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__ISL500__00344__Thankyou__000001.mp4,thank you,thank you,ISL500,User010,29.583333333333332,4.529577,see HF card,accepted
+isl_dataset/thank_you/thank_you__ISL500__00371__Thankyou__session119__clip002.mp4,thank you,thank you,ISL500,User011,29.583333333333332,3.893,see HF card,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00611__MVI_0058.mp4,thank you,thank you,INCLUDE,include_MVI_0058,25.0,2.4,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00627__MVI_9986.mp4,thank you,thank you,INCLUDE,include_MVI_9986,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__ISL500__00182__Thankyou__session104__clip023.mp4,thank you,thank you,ISL500,User004,29.583333333333332,2.356,see HF card,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00616__MVI_0062.mp4,thank you,thank you,INCLUDE,include_MVI_0062,25.0,3.16,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00621__MVI_9948.mp4,thank you,thank you,INCLUDE,include_MVI_9948,25.0,2.12,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00617__MVI_0063.mp4,thank you,thank you,INCLUDE,include_MVI_0063,25.0,3.44,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00618__MVI_0111.mp4,thank you,thank you,INCLUDE,include_MVI_0111,25.0,2.48,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00628__MVI_9987.mp4,thank you,thank you,INCLUDE,include_MVI_9987,25.0,2.52,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__ISL500__00425__Thankyou__session159__clip001.mp4,thank you,thank you,ISL500,User013,29.583333333333332,4.974,see HF card,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00620__MVI_0113.mp4,thank you,thank you,INCLUDE,include_MVI_0113,25.0,3.16,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__ISL500__00236__Thankyou__session107__clip017.mp4,thank you,thank you,ISL500,User006,29.583333333333332,5.636,see HF card,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00610__MVI_0008.mp4,thank you,thank you,INCLUDE,include_MVI_0008,25.0,2.28,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__ISL500__00479__Thankyou__session121__clip026.mp4,thank you,thank you,ISL500,User015,29.583333333333332,4.982,see HF card,accepted
+isl_dataset/thank_you/thank_you__ISL500__00317__Thankyou__000001.mp4,thank you,thank you,ISL500,User009,29.583333333333332,3.95493,see HF card,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00622__MVI_9949.mp4,thank you,thank you,INCLUDE,include_MVI_9949,25.0,2.28,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__INCLUDE__00612__MVI_0059.mp4,thank you,thank you,INCLUDE,include_MVI_0059,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/thank_you/thank_you__CISLR__00000__-4MbWP5T-cU.mp4,thank you,thank you,CISLR,gesture,25.0,3.0,research (see HF card),accepted
+isl_dataset/thank_you/thank_you__ISL500__00398__Thankyou__session186__clip000.mp4,thank you,thank you,ISL500,User012,29.583333333333332,2.936,see HF card,accepted
+isl_dataset/thank_you/thank_you__ISL500__00290__Thankyou__000001.mp4,thank you,thank you,ISL500,User008,29.583333333333332,3.355,see HF card,accepted
+isl_dataset/water/water__ISL500__00454__Water__session112__clip016.mp4,water,water,ISL500,User014,29.583333333333332,3.729,see HF card,accepted
+isl_dataset/water/water__ISL500__00238__Water__session104__clip017.mp4,water,water,ISL500,User006,29.583333333333332,5.324,see HF card,accepted
+isl_dataset/water/water__CISLR__00047__SlORjr0kUM4.mp4,water,water,CISLR,substance,25.0,3.24,research (see HF card),accepted
+isl_dataset/water/water__ISL500__00157__Water__session102__clip018.mp4,water,water,ISL500,User003,29.583333333333332,6.096,see HF card,accepted
+isl_dataset/water/water__ISL500__00292__Water__000001.mp4,water,water,ISL500,User008,29.583333333333332,3.268,see HF card,accepted
+isl_dataset/water/water__ISL500__00346__Water__000001.mp4,water,water,ISL500,User010,29.583333333333332,4.529577,see HF card,accepted
+isl_dataset/water/water__ISL500__00400__Water__session208__clip003.mp4,water,water,ISL500,User012,29.583333333333332,3.151,see HF card,accepted
+isl_dataset/water/water__ISL500__00103__Water__session117__clip006.mp4,water,water,ISL500,User001,29.5,5.185,see HF card,accepted
+isl_dataset/water/water__ISL500__00211__Water__session109__clip006.mp4,water,water,ISL500,User005,29.583333333333332,4.619,see HF card,accepted
+isl_dataset/water/water__ISL500__00130__Water__session158__clip023.mp4,water,water,ISL500,User002,29.583333333333332,1.863,see HF card,accepted
+isl_dataset/water/water__ISL500__00373__Water__session127__clip006.mp4,water,water,ISL500,User011,29.583333333333332,3.954,see HF card,accepted
+isl_dataset/water/water__CISLR__00010__5FSC6Og1RBQ_2.mp4,water,water,CISLR,substance,30.0,2.6,research (see HF card),accepted
+isl_dataset/water/water__ISL500__00427__Water__session169__clip005.mp4,water,water,ISL500,User013,29.583333333333332,4.726,see HF card,accepted
+isl_dataset/water/water__ISL500__00184__Water__session121__clip007.mp4,water,water,ISL500,User004,29.583333333333332,3.189,see HF card,accepted
+isl_dataset/water/water__CISLR__00058__ZanVx78hi-g_1.mp4,water,water,CISLR,substance,25.0,3.52,research (see HF card),accepted
+isl_dataset/water/water__ISL500__00319__Water__000001.mp4,water,water,ISL500,User009,29.583333333333332,3.312676,see HF card,accepted
+isl_dataset/water/water__ISL500__00481__Water__session119__clip002.mp4,water,water,ISL500,User015,29.583333333333332,5.282,see HF card,accepted
+isl_dataset/water/water__ISL500__00265__Water__000001__c545daf6-s166-007_Water.mp4,water,water,ISL500,User007,29.583333333333332,5.340845,see HF card,accepted
+isl_dataset/no/no__ISL500__00335__No__000001.mp4,no,no,ISL500,User010,29.583333333333332,5.239437,see HF card,accepted
+isl_dataset/no/no__ISL500__00362__No__session179__clip008.mp4,no,no,ISL500,User011,29.583333333333332,3.647,see HF card,accepted
+isl_dataset/no/no__ISL500__00254__No__000001__c545daf6-s132-008_No.mp4,no,no,ISL500,User007,29.666666666666668,4.685393,see HF card,accepted
+isl_dataset/no/no__ISL500__00281__No__000001.mp4,no,no,ISL500,User008,29.583333333333332,4.682,see HF card,accepted
+isl_dataset/no/no__ISL500__00443__No__session131__clip002.mp4,no,no,ISL500,User014,29.583333333333332,3.614,see HF card,accepted
+isl_dataset/no/no__CISLR__00015__CXEDTo1PXCg.mp4,no,no,CISLR,abstract,25.0,3.12,research (see HF card),accepted
+isl_dataset/no/no__ISL500__00416__No__session125__clip005.mp4,no,no,ISL500,User013,29.75,3.282,see HF card,accepted
+isl_dataset/no/no__ISL500__00173__No__session110__clip018.mp4,no,no,ISL500,User004,29.583333333333332,2.09,see HF card,accepted
+isl_dataset/no/no__ISL500__00308__No__000001.mp4,no,no,ISL500,User009,29.583333333333332,3.785915,see HF card,accepted
+isl_dataset/no/no__ISL500__00389__No__session145__clip005.mp4,no,no,ISL500,User012,29.583333333333332,3.605,see HF card,accepted
+isl_dataset/no/no__CISLR__00052__VS_ZuiQIJx0.mp4,no,no,CISLR,abstract,25.0,4.0,research (see HF card),accepted
+isl_dataset/no/no__ISL500__00092__No__session104__clip019.mp4,no,no,ISL500,User001,29.583333333333332,5.32,see HF card,accepted
+isl_dataset/no/no__ISL500__00146__No__session107__clip008.mp4,no,no,ISL500,User003,29.583333333333332,6.678,see HF card,accepted
+isl_dataset/no/no__ISL500__00119__No__session161__clip025.mp4,no,no,ISL500,User002,29.583333333333332,2.351,see HF card,accepted
+isl_dataset/no/no__ISL500__00200__No__session162__clip014.mp4,no,no,ISL500,User005,29.583333333333332,4.305,see HF card,accepted
+isl_dataset/no/no__ISL500__00227__No__session143__clip002.mp4,no,no,ISL500,User006,29.583333333333332,5.108,see HF card,accepted
+isl_dataset/no/no__ISL500__00470__No__session122__clip024.mp4,no,no,ISL500,User015,29.583333333333332,5.181,see HF card,accepted
+isl_dataset/today/today__ISL500__00129__Today__session178__clip016.mp4,today,today,ISL500,User002,29.583333333333332,2.536,see HF card,accepted
+isl_dataset/today/today__ISL500__00264__Today__000001__c545daf6-s159-016_Today.mp4,today,today,ISL500,User007,29.583333333333332,4.766197,see HF card,accepted
+isl_dataset/today/today__ISL500__00156__Today__session140__clip000.mp4,today,today,ISL500,User003,29.583333333333332,6.745,see HF card,accepted
+isl_dataset/today/today__ISL500__00399__Today__session190__clip002.mp4,today,today,ISL500,User012,29.583333333333332,3.341,see HF card,accepted
+isl_dataset/today/today__ISL500__00210__Today__session101__clip026.mp4,today,today,ISL500,User005,29.583333333333332,5.614,see HF card,accepted
+isl_dataset/today/today__CISLR__00030__Iji2l3tYxHc.mp4,today,today,CISLR,time,25.0,2.48,research (see HF card),accepted
+isl_dataset/today/today__ISL500__00372__Today__session119__clip014.mp4,today,today,ISL500,User011,29.583333333333332,3.939,see HF card,accepted
+isl_dataset/today/today__ISL500__00480__Today__session102__clip018.mp4,today,today,ISL500,User015,29.583333333333332,4.681,see HF card,accepted
+isl_dataset/today/today__ISL500__00102__Today__session105__clip009.mp4,today,today,ISL500,User001,29.583333333333332,5.369,see HF card,accepted
+isl_dataset/today/today__ISL500__00345__Today__000001.mp4,today,today,ISL500,User010,29.583333333333332,4.56338,see HF card,accepted
+isl_dataset/today/today__ISL500__00291__Today__000001.mp4,today,today,ISL500,User008,29.583333333333332,2.673,see HF card,accepted
+isl_dataset/today/today__CISLR__00005__1XLi2MXWjGc_1.mp4,today,today,CISLR,time,30.0,2.5,research (see HF card),accepted
+isl_dataset/today/today__ISL500__00453__Today__session150__clip005.mp4,today,today,ISL500,User014,29.583333333333332,3.063,see HF card,accepted
+isl_dataset/today/today__ISL500__00318__Today__000001.mp4,today,today,ISL500,User009,29.583333333333332,4.698592,see HF card,accepted
+isl_dataset/today/today__ISL500__00426__Today__session160__clip002.mp4,today,today,ISL500,User013,90000.0,3.643,see HF card,accepted
+isl_dataset/today/today__ISL500__00183__Today__session107__clip021.mp4,today,today,ISL500,User004,29.583333333333332,3.415,see HF card,accepted
+isl_dataset/today/today__ISL500__00237__Today__session150__clip006.mp4,today,today,ISL500,User006,29.583333333333332,6.022,see HF card,accepted
+isl_dataset/she/she__ISL500__00311__She__000001.mp4,she,she,ISL500,User009,29.583333333333332,3.042254,see HF card,accepted
+isl_dataset/she/she__ISL500__00473__She__session119__clip005.mp4,she,she,ISL500,User015,29.583333333333332,5.849,see HF card,accepted
+isl_dataset/she/she__CISLR__00060___rEVVtT1I44.mp4,she,she,CISLR,abstract,25.0,3.24,research (see HF card),accepted
+isl_dataset/she/she__ISL500__00338__She__000001.mp4,she,she,ISL500,User010,29.583333333333332,5.273239,see HF card,accepted
+isl_dataset/she/she__ISL500__00392__She__session170__clip002.mp4,she,she,ISL500,User012,29.583333333333332,3.304,see HF card,accepted
+isl_dataset/she/she__ISL500__00446__She__session112__clip019.mp4,she,she,ISL500,User014,29.583333333333332,4.13,see HF card,accepted
+isl_dataset/she/she__ISL500__00176__She__session109__clip012.mp4,she,she,ISL500,User004,29.583333333333332,3.158,see HF card,accepted
+isl_dataset/she/she__ISL500__00230__She__session142__clip017.mp4,she,she,ISL500,User006,29.583333333333332,5.469,see HF card,accepted
+isl_dataset/she/she__ISL500__00365__She__session100__clip002.mp4,she,she,ISL500,User011,29.583333333333332,3.74,see HF card,accepted
+isl_dataset/she/she__ISL500__00284__She__000001.mp4,she,she,ISL500,User008,29.583333333333332,3.418,see HF card,accepted
+isl_dataset/she/she__CISLR__00013__BXw0xmFB8pQ_1.mp4,she,she,CISLR,abstract,25.0,3.0,research (see HF card),accepted
+isl_dataset/she/she__ISL500__00122__She__session116__clip010.mp4,she,she,ISL500,User002,29.583333333333332,4.004,see HF card,accepted
+isl_dataset/she/she__ISL500__00203__She__session142__clip034.mp4,she,she,ISL500,User005,29.583333333333332,4.653,see HF card,accepted
+isl_dataset/she/she__ISL500__00257__She__000001__c545daf6-s152-008_She.mp4,she,she,ISL500,User007,29.583333333333332,5.171831,see HF card,accepted
+isl_dataset/she/she__ISL500__00149__She__session102__clip021.mp4,she,she,ISL500,User003,29.583333333333332,6.096,see HF card,accepted
+isl_dataset/she/she__ISL500__00095__She__session105__clip029.mp4,she,she,ISL500,User001,29.583333333333332,8.201,see HF card,accepted
+isl_dataset/she/she__ISL500__00419__She__session144__clip001.mp4,she,she,ISL500,User013,29.583333333333332,5.756,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00151__Sit__session136__clip004.mp4,sit,sit,ISL500,User003,29.583333333333332,6.093,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00394__Sit__session173__clip002.mp4,sit,sit,ISL500,User012,29.583333333333332,3.283,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00232__Sit__session142__clip006.mp4,sit,sit,ISL500,User006,29.583333333333332,5.23,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00205__Sit__session122__clip006.mp4,sit,sit,ISL500,User005,29.583333333333332,3.984,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00286__Sit__000001.mp4,sit,sit,ISL500,User008,29.583333333333332,3.808,see HF card,accepted
+isl_dataset/sit/sit__CISLR__00064__gz3bQ5GGfUQ.mp4,sit,sit,CISLR,action,30.0,6.533333,research (see HF card),accepted
+isl_dataset/sit/sit__CISLR__00023__FQYd1BVpZ54.mp4,sit,sit,CISLR,action,25.0,3.0,research (see HF card),accepted
+isl_dataset/sit/sit__ISL500__00097__Sit__session119__clip011.mp4,sit,sit,ISL500,User001,29.0,5.033,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00421__Sit__session146__clip002.mp4,sit,sit,ISL500,User013,29.583333333333332,4.221,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00178__Sit__session111__clip014.mp4,sit,sit,ISL500,User004,29.583333333333332,2.633,see HF card,accepted
+isl_dataset/sit/sit__CISLR__00014__CEHCaHC8hK0.mp4,sit,sit,CISLR,action,25.0,3.0,research (see HF card),accepted
+isl_dataset/sit/sit__CISLR__00007__2AGfP7x3obk_1.mp4,sit,sit,CISLR,action,30.0,3.0,research (see HF card),accepted
+isl_dataset/sit/sit__ISL500__00313__Sit__000001.mp4,sit,sit,ISL500,User009,29.583333333333332,4.360563,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00259__Sit__000001__c545daf6-s154-002_Sit.mp4,sit,sit,ISL500,User007,29.583333333333332,5.408451,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00340__Sit__000001.mp4,sit,sit,ISL500,User010,29.583333333333332,5.509859,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00367__Sit__session109__clip001.mp4,sit,sit,ISL500,User011,29.583333333333332,4.821,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00448__Sit__session149__clip007.mp4,sit,sit,ISL500,User014,29.583333333333332,3.096,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00124__Sit__session120__clip002.mp4,sit,sit,ISL500,User002,29.583333333333332,3.45,see HF card,accepted
+isl_dataset/sit/sit__ISL500__00475__Sit__session138__clip009.mp4,sit,sit,ISL500,User015,29.583333333333332,4.202,see HF card,accepted
+isl_dataset/read/read__CISLR__00017__Dz2avlvSTYQ_1.mp4,read,read,CISLR,action,25.0,3.0,research (see HF card),accepted
+isl_dataset/read/read__CISLR__00037__OWya5pey33I.mp4,read,read,CISLR,action,25.0,4.08,research (see HF card),accepted
+isl_dataset/read/read__ISLRTC_dictionary__00635__Read.mp4,read,Read,ISLRTC_dictionary,islrtc_dict,25.0,4.04,Government open data / check data.gov.in,accepted
+isl_dataset/student/student__ISL500__00449__Student__session116__clip001.mp4,student,student,ISL500,User014,29.583333333333332,4.139,see HF card,accepted
+isl_dataset/student/student__CISLR__00059__ZhZN3BiLEqg_1.mp4,student,student,CISLR,profession,25.0,3.0,research (see HF card),accepted
+isl_dataset/student/student__ISL500__00368__Student__session117__clip001.mp4,student,student,ISL500,User011,29.583333333333332,4.36,see HF card,accepted
+isl_dataset/student/student__ISL500__00476__Student__session119__clip017.mp4,student,student,ISL500,User015,29.583333333333332,5.393,see HF card,accepted
+isl_dataset/student/student__ISL500__00206__Student__session140__clip003.mp4,student,student,ISL500,User005,29.583333333333332,4.712,see HF card,accepted
+isl_dataset/student/student__ISL500__00098__Student__session107__clip003.mp4,student,student,ISL500,User001,29.583333333333332,5.578,see HF card,accepted
+isl_dataset/student/student__CISLR__00056__Y66DFt19PyE.mp4,student,student,CISLR,profession,25.0,2.36,research (see HF card),accepted
+isl_dataset/student/student__ISL500__00152__Student__session103__clip003.mp4,student,student,ISL500,User003,29.583333333333332,6.219,see HF card,accepted
+isl_dataset/student/student__ISL500__00341__Student__000001.mp4,student,student,ISL500,User010,29.583333333333332,5.239437,see HF card,accepted
+isl_dataset/student/student__ISL500__00179__Student__session100__clip027.mp4,student,student,ISL500,User004,29.583333333333332,2.421,see HF card,accepted
+isl_dataset/student/student__ISL500__00260__Student__000001__c545daf6-s156-007_Student.mp4,student,student,ISL500,User007,29.583333333333332,5.273239,see HF card,accepted
+isl_dataset/student/student__ISL500__00125__Student__session124__clip002.mp4,student,student,ISL500,User002,29.583333333333332,3.702,see HF card,accepted
+isl_dataset/student/student__ISL500__00233__Student__session127__clip008.mp4,student,student,ISL500,User006,29.583333333333332,5.559,see HF card,accepted
+isl_dataset/student/student__ISL500__00395__Student__session178__clip000.mp4,student,student,ISL500,User012,29.583333333333332,3.201,see HF card,accepted
+isl_dataset/student/student__ISL500__00287__Student__000001.mp4,student,student,ISL500,User008,29.583333333333332,3.747,see HF card,accepted
+isl_dataset/student/student__ISL500__00314__Student__000001.mp4,student,student,ISL500,User009,29.583333333333332,3.583099,see HF card,accepted
+isl_dataset/student/student__ISL500__00422__Student__session152__clip002.mp4,student,student,ISL500,User013,90000.0,3.9,see HF card,accepted
+isl_dataset/stop/stop__ISLRTC_dictionary__00631__Cease_Discontinue_Halt_Stop.mp4,stop,Cease_Discontinue_Halt_Stop,ISLRTC_dictionary,islrtc_dict,24.0,4.291667,Government open data / check data.gov.in,Needs Manual Review
+isl_dataset/stop/stop__ISLRTC_dictionary__00639__Stop.mp4,stop,Stop,ISLRTC_dictionary,islrtc_dict,25.0,4.28,Government open data / check data.gov.in,accepted
+isl_dataset/stop/stop__CISLR__00022__FHwjyQeLNuY.mp4,stop,stop,CISLR,stage,25.0,4.32,research (see HF card),accepted
+isl_dataset/stop/stop__CISLR__00021__FEi50jcTxxI_1.mp4,stop,stop,CISLR,stage,25.0,2.52,research (see HF card),accepted
+isl_dataset/okay/okay__INCLUDE__00599__MVI_9925.mp4,okay,alright,INCLUDE,include_MVI_9925,25.0,2.12,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00594__MVI_0095.mp4,okay,alright,INCLUDE,include_MVI_0095,25.0,2.52,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00598__MVI_9924.mp4,okay,alright,INCLUDE,include_MVI_9924,25.0,2.2,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__ISLRTC_dictionary__00634__Okay.mp4,okay,Okay,ISLRTC_dictionary,islrtc_dict,25.0,4.0,Government open data / check data.gov.in,accepted
+isl_dataset/okay/okay__INCLUDE__00587__MVI_0037.mp4,okay,alright,INCLUDE,include_MVI_0037,25.0,2.92,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00604__MVI_9966.mp4,okay,alright,INCLUDE,include_MVI_9966,25.0,2.88,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00605__MVI_9988.mp4,okay,alright,INCLUDE,include_MVI_9988,25.0,2.12,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00606__MVI_9989.mp4,okay,alright,INCLUDE,include_MVI_9989,25.0,2.4,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00590__MVI_0040.mp4,okay,alright,INCLUDE,include_MVI_0040,25.0,3.2,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00600__MVI_9926.mp4,okay,alright,INCLUDE,include_MVI_9926,25.0,2.04,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__CISLR__00019__EZpZvb2wicY.mp4,okay,okay,CISLR,gesture,25.0,3.8,research (see HF card),accepted
+isl_dataset/okay/okay__INCLUDE__00597__MVI_9923.mp4,okay,alright,INCLUDE,include_MVI_9923,25.0,2.16,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00607__MVI_9990.mp4,okay,alright,INCLUDE,include_MVI_9990,25.0,2.16,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00591__MVI_0043.mp4,okay,alright,INCLUDE,include_MVI_0043,25.0,2.24,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00593__MVI_0045.mp4,okay,alright,INCLUDE,include_MVI_0045,25.0,2.52,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00596__MVI_0097.mp4,okay,alright,INCLUDE,include_MVI_0097,25.0,3.48,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00592__MVI_0044.mp4,okay,alright,INCLUDE,include_MVI_0044,25.0,2.32,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00595__MVI_0096.mp4,okay,alright,INCLUDE,include_MVI_0096,25.0,3.28,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00588__MVI_0038.mp4,okay,alright,INCLUDE,include_MVI_0038,25.0,3.36,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00589__MVI_0039.mp4,okay,alright,INCLUDE,include_MVI_0039,25.0,3.16,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00603__MVI_9965.mp4,okay,alright,INCLUDE,include_MVI_9965,25.0,3.12,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00602__MVI_9964.mp4,okay,alright,INCLUDE,include_MVI_9964,25.0,3.44,CC-BY-4.0,Needs Manual Review
+isl_dataset/okay/okay__INCLUDE__00601__MVI_9963.mp4,okay,alright,INCLUDE,include_MVI_9963,25.0,3.04,CC-BY-4.0,Needs Manual Review
+isl_dataset/come/come__ISLRTC_dictionary__00632__Come.mp4,come,Come,ISLRTC_dictionary,islrtc_dict,25.0,4.4,Government open data / check data.gov.in,accepted
+isl_dataset/come/come__CISLR__00025__HSEV-Y2g3A8.mp4,come,come,CISLR,process,25.0,2.64,research (see HF card),accepted
+isl_dataset/come/come__CISLR__00080__zobbHZq0U4w.mp4,come,come,CISLR,process,25.0,4.44,research (see HF card),accepted
+isl_dataset/come/come__CISLR__00061__d3i2EjGoA2k_1.mp4,come,come,CISLR,process,25.0,2.52,research (see HF card),accepted
+isl_dataset/tea/tea__ISL500__00208__Tea__session101__clip004.mp4,tea,tea,ISL500,User005,29.583333333333332,5.96,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00370__Tea__session118__clip011.mp4,tea,tea,ISL500,User011,29.583333333333332,4.594,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00478__Tea__session150__clip011.mp4,tea,tea,ISL500,User015,29.583333333333332,4.347,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00424__Tea__session156__clip003.mp4,tea,tea,ISL500,User013,29.5,5.037,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00100__Tea__session108__clip011.mp4,tea,tea,ISL500,User001,29.583333333333332,5.595,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00262__Tea__000001__c545daf6-s157-007_Tea.mp4,tea,tea,ISL500,User007,29.583333333333332,5.171831,see HF card,accepted
+isl_dataset/tea/tea__CISLR__00055__XqH46D16YDI_1.mp4,tea,tea,CISLR,foods and drinks,25.0,2.52,research (see HF card),accepted
+isl_dataset/tea/tea__ISL500__00127__Tea__session154__clip011.mp4,tea,tea,ISL500,User002,29.583333333333332,3.161,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00235__Tea__session152__clip004.mp4,tea,tea,ISL500,User006,29.583333333333332,5.134,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00451__Tea__session155__clip011.mp4,tea,tea,ISL500,User014,29.583333333333332,2.78,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00289__Tea__000001.mp4,tea,tea,ISL500,User008,29.583333333333332,3.599,see HF card,accepted
+isl_dataset/tea/tea__CISLR__00067__l7GQ-fR-DsA.mp4,tea,tea,CISLR,foods and drinks,25.0,5.52,research (see HF card),accepted
+isl_dataset/tea/tea__ISL500__00316__Tea__000001.mp4,tea,tea,ISL500,User009,29.666666666666668,4.044944,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00397__Tea__session182__clip004.mp4,tea,tea,ISL500,User012,29.583333333333332,3.543,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00154__Tea__session161__clip000.mp4,tea,tea,ISL500,User003,29.583333333333332,5.537,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00181__Tea__session111__clip002.mp4,tea,tea,ISL500,User004,29.583333333333332,2.781,see HF card,accepted
+isl_dataset/tea/tea__ISL500__00343__Tea__000001.mp4,tea,tea,ISL500,User010,29.583333333333332,4.225352,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00352__Eat__session257__clip013.mp4,eat,eat,ISL500,User011,29.583333333333332,2.956,see HF card,accepted
+isl_dataset/eat/eat__CISLR__00029__IYf_zhHRbWw_1.mp4,eat,eat,CISLR,action,30.0,3.0,research (see HF card),accepted
+isl_dataset/eat/eat__ISL500__00271__Eat__session109__clip022.mp4,eat,eat,ISL500,User008,29.583333333333332,2.801,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00406__Eat__session199__clip015.mp4,eat,eat,ISL500,User013,29.583333333333332,4.132,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00136__Eat__session132__clip022.mp4,eat,eat,ISL500,User003,29.583333333333332,6.511,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00163__Eat__session110__clip005.mp4,eat,eat,ISL500,User004,29.583333333333332,3.136,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00460__Eat__session100__clip012.mp4,eat,eat,ISL500,User015,29.583333333333332,4.157,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00325__Eat__000001.mp4,eat,eat,ISL500,User010,29.583333333333332,5.002817,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00433__Eat__session148__clip008.mp4,eat,eat,ISL500,User014,29.583333333333332,3.198,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00082__Eat__session112__clip008.mp4,eat,eat,ISL500,User001,29.583333333333332,5.341,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00109__Eat__session150__clip002.mp4,eat,eat,ISL500,User002,29.583333333333332,3.982,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00244__Eat__000001__c545daf6-s091-005_Eat.mp4,eat,eat,ISL500,User007,29.583333333333332,5.577465,see HF card,accepted
+isl_dataset/eat/eat__CISLR__00016__Cgs1MibMXJ0.mp4,eat,eat,CISLR,action,25.0,3.52,research (see HF card),accepted
+isl_dataset/eat/eat__ISL500__00379__Eat__session249__clip004.mp4,eat,eat,ISL500,User012,29.583333333333332,3.524,see HF card,accepted
+isl_dataset/eat/eat__CISLR__00062__d4nkMcBvUZM_1.mp4,eat,eat,CISLR,action,30.0,3.0,research (see HF card),accepted
+isl_dataset/eat/eat__ISL500__00298__Eat__000001.mp4,eat,eat,ISL500,User009,29.583333333333332,3.71831,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00190__Eat__session135__clip033.mp4,eat,eat,ISL500,User005,29.583333333333332,4.405,see HF card,accepted
+isl_dataset/eat/eat__ISL500__00217__Eat__session153__clip010.mp4,eat,eat,ISL500,User006,29.583333333333332,5.473,see HF card,accepted
+isl_dataset/hospital/hospital__CISLR__00057__Za7gQoC8eaA_1.mp4,hospital,hospital,CISLR,construction,25.0,2.52,research (see HF card),accepted
+isl_dataset/hospital/hospital__INCLUDE__00510__MVI_3397.mp4,hospital,hospital,INCLUDE,include_MVI_3397,25.0,3.12,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00523__MVI_3639.mp4,hospital,hospital,INCLUDE,include_MVI_3639,25.0,2.16,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00522__MVI_3638.mp4,hospital,hospital,INCLUDE,include_MVI_3638,25.0,2.6,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00517__MVI_3483.mp4,hospital,hospital,INCLUDE,include_MVI_3483,25.0,2.44,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00516__MVI_3482.mp4,hospital,hospital,INCLUDE,include_MVI_3482,25.0,2.52,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00513__MVI_3400.mp4,hospital,hospital,INCLUDE,include_MVI_3400,25.0,2.84,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00509__MVI_3318.mp4,hospital,hospital,INCLUDE,include_MVI_3318,25.0,2.88,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00506__MVI_3315.mp4,hospital,hospital,INCLUDE,include_MVI_3315,25.0,3.24,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00515__MVI_3481.mp4,hospital,hospital,INCLUDE,include_MVI_3481,25.0,2.76,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00514__MVI_3480.mp4,hospital,hospital,INCLUDE,include_MVI_3480,25.0,2.64,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00512__MVI_3399.mp4,hospital,hospital,INCLUDE,include_MVI_3399,25.0,2.6,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00508__MVI_3317.mp4,hospital,hospital,INCLUDE,include_MVI_3317,25.0,2.84,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00519__MVI_3561.mp4,hospital,hospital,INCLUDE,include_MVI_3561,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00518__MVI_3560.mp4,hospital,hospital,INCLUDE,include_MVI_3560,25.0,2.36,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00507__MVI_3316.mp4,hospital,hospital,INCLUDE,include_MVI_3316,25.0,3.0,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00520__MVI_3562.mp4,hospital,hospital,INCLUDE,include_MVI_3562,25.0,2.36,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00521__MVI_3563.mp4,hospital,hospital,INCLUDE,include_MVI_3563,25.0,2.6,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00524__MVI_3640.mp4,hospital,hospital,INCLUDE,include_MVI_3640,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00525__MVI_3641.mp4,hospital,hospital,INCLUDE,include_MVI_3641,25.0,2.32,CC-BY-4.0,accepted
+isl_dataset/hospital/hospital__INCLUDE__00511__MVI_3398.mp4,hospital,hospital,INCLUDE,include_MVI_3398,25.0,2.8,CC-BY-4.0,accepted
+isl_dataset/me/me__CISLR__00063__f7XWdoOSSNw_1.mp4,me,me,CISLR,human,25.0,2.52,research (see HF card),accepted
+isl_dataset/me/me__ISLRTC_dictionary__00633__Myself.mp4,me,Myself,ISLRTC_dictionary,islrtc_dict,25.0,3.04,Government open data / check data.gov.in,Needs Manual Review
+isl_dataset/me/me__CISLR__00006__1f6OchgCQrE.mp4,me,me,CISLR,human,25.0,4.8,research (see HF card),accepted
+isl_dataset/goodbye/goodbye__ISLRTC_dictionary__00629__Bye.mp4,goodbye,Bye,ISLRTC_dictionary,islrtc_dict,30.0,14.266667,Government open data / check data.gov.in,Needs Manual Review
+isl_dataset/goodbye/goodbye__CISLR__00036__O6YJgD20e2g.mp4,goodbye,goodbye,CISLR,greeting,25.0,4.32,research (see HF card),accepted
+isl_dataset/goodbye/goodbye__ISLRTC_dictionary__00630__Bye_Goodbye.mp4,goodbye,Bye_Goodbye,ISLRTC_dictionary,islrtc_dict,25.0,4.32,Government open data / check data.gov.in,accepted
+isl_dataset/food/food__ISL500__00192__Food__session116__clip015.mp4,food,food,ISL500,User005,29.583333333333332,4.422,see HF card,accepted
+isl_dataset/food/food__CISLR__00028__IVY4EYIVHMI.mp4,food,food,CISLR,foods and drinks,25.0,3.28,research (see HF card),accepted
+isl_dataset/food/food__ISL500__00354__Food__session134__clip000.mp4,food,food,ISL500,User011,29.583333333333332,4.126,see HF card,accepted
+isl_dataset/food/food__ISL500__00327__Food__000001.mp4,food,food,ISL500,User010,29.583333333333332,3.95493,see HF card,accepted
+isl_dataset/food/food__ISL500__00435__Food__session157__clip033.mp4,food,food,ISL500,User014,29.583333333333332,4.172,see HF card,accepted
+isl_dataset/food/food__ISL500__00138__Food__session171__clip019.mp4,food,food,ISL500,User003,29.583333333333332,5.458,see HF card,accepted
+isl_dataset/food/food__ISL500__00246__Food__000001__c545daf6-s103-003_Food.mp4,food,food,ISL500,User007,29.583333333333332,5.171831,see HF card,accepted
+isl_dataset/food/food__ISL500__00381__Food__session217__clip003.mp4,food,food,ISL500,User012,29.583333333333332,3.846,see HF card,accepted
+isl_dataset/food/food__ISL500__00219__Food__session137__clip014.mp4,food,food,ISL500,User006,29.583333333333332,5.913,see HF card,accepted
+isl_dataset/food/food__CISLR__00035__NROeKyImRuI_1.mp4,food,food,CISLR,foods and drinks,25.0,2.52,research (see HF card),accepted
+isl_dataset/food/food__ISL500__00300__Food__000001.mp4,food,food,ISL500,User009,29.666666666666668,5.258427,see HF card,accepted
+isl_dataset/food/food__ISL500__00408__Food__session175__clip002.mp4,food,food,ISL500,User013,29.583333333333332,4.196,see HF card,accepted
+isl_dataset/food/food__ISL500__00111__Food__session141__clip001.mp4,food,food,ISL500,User002,29.583333333333332,4.853,see HF card,accepted
+isl_dataset/food/food__ISL500__00165__Food__session10__clip004.mp4,food,food,ISL500,User004,29.583333333333332,4.052,see HF card,accepted
+isl_dataset/food/food__ISL500__00084__Food__session108__clip023.mp4,food,food,ISL500,User001,29.583333333333332,5.467,see HF card,accepted
+isl_dataset/food/food__ISL500__00462__Food__session152__clip032.mp4,food,food,ISL500,User015,29.583333333333332,5.208,see HF card,accepted
+isl_dataset/food/food__ISL500__00273__Food__000001.mp4,food,food,ISL500,User008,29.583333333333332,3.105,see HF card,accepted
+isl_dataset/mother/mother__CISLR__00003__0t5NaJwemgI_1.mp4,mother,mother,CISLR,relation,30.0,4.0,research (see HF card),accepted
+isl_dataset/mother/mother__ISL500__00469__Mother__session123__clip016.mp4,mother,mother,ISL500,User015,29.583333333333332,4.679,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00415__Mother__session121__clip003.mp4,mother,mother,ISL500,User013,29.583333333333332,4.005,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00442__Mother__session132__clip018.mp4,mother,mother,ISL500,User014,29.583333333333332,3.434,see HF card,accepted
+isl_dataset/mother/mother__CISLR__00041__QlqLuC-1u1U_1.mp4,mother,mother,CISLR,relation,30.0,4.5,research (see HF card),accepted
+isl_dataset/mother/mother__ISL500__00145__Mother__session107__clip029.mp4,mother,mother,ISL500,User003,29.583333333333332,8.396,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00280__Mother__000001.mp4,mother,mother,ISL500,User008,29.583333333333332,4.444,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00091__Mother__session102__clip021.mp4,mother,mother,ISL500,User001,29.583333333333332,5.741,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00253__Mother__000001__c545daf6-s130-006_Mother.mp4,mother,mother,ISL500,User007,29.583333333333332,5.070423,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00388__Mother__session136__clip001.mp4,mother,mother,ISL500,User012,29.583333333333332,3.411,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00172__Mother__session100__clip017.mp4,mother,mother,ISL500,User004,29.583333333333332,2.462,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00199__Mother__session142__clip013.mp4,mother,mother,ISL500,User005,29.583333333333332,4.011,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00307__Mother__000001.mp4,mother,mother,ISL500,User009,29.583333333333332,3.921127,see HF card,accepted
+isl_dataset/mother/mother__CISLR__00032__Kxj8mG2kNCc.mp4,mother,mother,CISLR,relation,25.0,2.84,research (see HF card),accepted
+isl_dataset/mother/mother__ISL500__00361__Mother__session153__clip028.mp4,mother,mother,ISL500,User011,29.583333333333332,3.844,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00226__Mother__session138__clip004.mp4,mother,mother,ISL500,User006,29.583333333333332,5.589,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00118__Mother__session154__clip008.mp4,mother,mother,ISL500,User002,29.583333333333332,2.602,see HF card,accepted
+isl_dataset/mother/mother__ISL500__00334__Mother__000001.mp4,mother,mother,ISL500,User010,29.666666666666668,5.292135,see HF card,accepted
+isl_dataset/stand/stand__CISLR__00004__1GJkBoBf-S0_1.mp4,stand,stand,CISLR,action,30.0,3.0,research (see HF card),accepted
+isl_dataset/stand/stand__ISLRTC_dictionary__00638__Stand.mp4,stand,Stand,ISLRTC_dictionary,islrtc_dict,25.0,3.08,Government open data / check data.gov.in,accepted
+isl_dataset/what/what__CISLR__00076__wEd93OlB_ZI_1.mp4,what,what,CISLR,abstract,25.0,2.52,research (see HF card),accepted
+isl_dataset/what/what__ISL500__00104__What__session105__clip016.mp4,what,what,ISL500,User001,29.583333333333332,5.44,see HF card,accepted
+isl_dataset/what/what__ISL500__00131__What__session159__clip025.mp4,what,what,ISL500,User002,29.583333333333332,2.6,see HF card,accepted
+isl_dataset/what/what__ISL500__00185__What__session108__clip025.mp4,what,what,ISL500,User004,29.583333333333332,3.268,see HF card,accepted
+isl_dataset/what/what__ISL500__00374__What__session133__clip002.mp4,what,what,ISL500,User011,29.583333333333332,3.693,see HF card,accepted
+isl_dataset/what/what__CISLR__00009__4accXsYqRnA.mp4,what,what,CISLR,abstract,25.0,2.6,research (see HF card),accepted
+isl_dataset/what/what__ISL500__00158__What__session148__clip007.mp4,what,what,ISL500,User003,29.583333333333332,4.844,see HF card,accepted
+isl_dataset/what/what__ISL500__00401__What__session212__clip000.mp4,what,what,ISL500,User012,29.583333333333332,3.064,see HF card,accepted
+isl_dataset/what/what__ISL500__00212__What__session111__clip002.mp4,what,what,ISL500,User005,29.583333333333332,4.387,see HF card,accepted
+isl_dataset/what/what__ISL500__00347__What__000001.mp4,what,what,ISL500,User010,29.583333333333332,4.360563,see HF card,accepted
+isl_dataset/what/what__ISL500__00239__What__session133__clip002.mp4,what,what,ISL500,User006,29.583333333333332,5.559,see HF card,accepted
+isl_dataset/what/what__ISL500__00482__What__session101__clip025.mp4,what,what,ISL500,User015,29.583333333333332,4.209,see HF card,accepted
+isl_dataset/what/what__ISL500__00455__What__session154__clip015.mp4,what,what,ISL500,User014,29.583333333333332,2.858,see HF card,accepted
+isl_dataset/what/what__ISL500__00266__What__000001__c545daf6-s166-016_What.mp4,what,what,ISL500,User007,29.583333333333332,4.833803,see HF card,accepted
+isl_dataset/what/what__ISL500__00320__What__000001.mp4,what,what,ISL500,User009,29.583333333333332,3.24507,see HF card,accepted
+isl_dataset/what/what__ISL500__00428__What__session169__clip015.mp4,what,what,ISL500,User013,29.583333333333332,3.361,see HF card,accepted
+isl_dataset/what/what__ISL500__00293__What__000001.mp4,what,what,ISL500,User008,29.583333333333332,2.93,see HF card,accepted
+isl_dataset/market/market__INCLUDE__00531__MVI_3406.mp4,market,market,INCLUDE,include_MVI_3406,25.0,2.28,CC-BY-4.0,accepted
+isl_dataset/market/market__ISL500__00468__Market__session124__clip000.mp4,market,market,ISL500,User015,29.583333333333332,5.521,see HF card,accepted
+isl_dataset/market/market__INCLUDE__00526__MVI_3323.mp4,market,market,INCLUDE,include_MVI_3323,25.0,2.76,CC-BY-4.0,accepted
+isl_dataset/market/market__ISL500__00279__Market__session132__clip024.mp4,market,market,ISL500,User008,29.583333333333332,3.266,see HF card,accepted
+isl_dataset/market/market__ISL500__00090__Market__session109__clip018.mp4,market,market,ISL500,User001,29.583333333333332,5.465,see HF card,accepted
+isl_dataset/market/market__ISL500__00414__Market__session119__clip000.mp4,market,market,ISL500,User013,29.083333333333332,5.544,see HF card,accepted
+isl_dataset/market/market__INCLUDE__00527__MVI_3324.mp4,market,market,INCLUDE,include_MVI_3324,25.0,2.76,CC-BY-4.0,accepted
+isl_dataset/market/market__INCLUDE__00542__MVI_3647.mp4,market,market,INCLUDE,include_MVI_3647,25.0,2.12,CC-BY-4.0,accepted
+isl_dataset/market/market__CISLR__00079__zSXKZb2Frqc_1.mp4,market,market,CISLR,geography,25.0,2.52,research (see HF card),accepted
+isl_dataset/market/market__INCLUDE__00541__MVI_3572.mp4,market,market,INCLUDE,include_MVI_3572,25.0,2.04,CC-BY-4.0,accepted
+isl_dataset/market/market__INCLUDE__00532__MVI_3407.mp4,market,market,INCLUDE,include_MVI_3407,25.0,2.44,CC-BY-4.0,accepted
+isl_dataset/market/market__INCLUDE__00535__MVI_3489.mp4,market,market,INCLUDE,include_MVI_3489,25.0,1.76,CC-BY-4.0,accepted
+isl_dataset/market/market__INCLUDE__00528__MVI_3325.mp4,market,market,INCLUDE,include_MVI_3325,25.0,2.48,CC-BY-4.0,accepted
+isl_dataset/market/market__INCLUDE__00534__MVI_3488.mp4,market,market,INCLUDE,include_MVI_3488,25.0,2.0,CC-BY-4.0,accepted
+isl_dataset/market/market__INCLUDE__00538__MVI_3569.mp4,market,market,INCLUDE,include_MVI_3569,25.0,2.36,CC-BY-4.0,accepted
+isl_dataset/market/market__INCLUDE__00545__MVI_3650.mp4,market,market,INCLUDE,include_MVI_3650,25.0,1.96,CC-BY-4.0,accepted
+isl_dataset/market/market__ISL500__00333__Market__000001.mp4,market,market,ISL500,User010,29.583333333333332,4.630986,see HF card,accepted
+isl_dataset/market/market__ISL500__00144__Market__session111__clip008.mp4,market,market,ISL500,User003,29.583333333333332,7.07,see HF card,accepted
+isl_dataset/market/market__INCLUDE__00543__MVI_3648.mp4,market,market,INCLUDE,include_MVI_3648,25.0,2.0,CC-BY-4.0,accepted
+isl_dataset/market/market__ISL500__00441__Market__session133__clip002.mp4,market,market,ISL500,User014,29.583333333333332,3.581,see HF card,accepted
+isl_dataset/market/market__INCLUDE__00540__MVI_3571.mp4,market,market,INCLUDE,include_MVI_3571,25.0,1.96,CC-BY-4.0,accepted
+isl_dataset/market/market__ISL500__00171__Market__session114__clip017.mp4,market,market,ISL500,User004,29.583333333333332,3.502,see HF card,accepted
+isl_dataset/market/market__INCLUDE__00539__MVI_3570.mp4,market,market,INCLUDE,include_MVI_3570,25.0,2.0,CC-BY-4.0,accepted
+isl_dataset/market/market__INCLUDE__00544__MVI_3649.mp4,market,market,INCLUDE,include_MVI_3649,25.0,1.92,CC-BY-4.0,accepted
+isl_dataset/market/market__INCLUDE__00529__MVI_3326.mp4,market,market,INCLUDE,include_MVI_3326,25.0,2.64,CC-BY-4.0,accepted
+isl_dataset/market/market__INCLUDE__00533__MVI_3408.mp4,market,market,INCLUDE,include_MVI_3408,25.0,2.28,CC-BY-4.0,accepted
+isl_dataset/market/market__ISL500__00225__Market__session111__clip004.mp4,market,market,ISL500,User006,29.583333333333332,6.417,see HF card,accepted
+isl_dataset/market/market__INCLUDE__00536__MVI_3490.mp4,market,market,INCLUDE,include_MVI_3490,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/market/market__INCLUDE__00537__MVI_3491.mp4,market,market,INCLUDE,include_MVI_3491,25.0,1.96,CC-BY-4.0,accepted
+isl_dataset/market/market__ISL500__00117__Market__session154__clip015.mp4,market,market,ISL500,User002,29.583333333333332,3.393,see HF card,accepted
+isl_dataset/market/market__ISL500__00306__Market__000001.mp4,market,market,ISL500,User009,29.583333333333332,4.698592,see HF card,accepted
+isl_dataset/market/market__ISL500__00252__Market__000001__c545daf6-s127-012_Market.mp4,market,market,ISL500,User007,29.583333333333332,5.273239,see HF card,accepted
+isl_dataset/market/market__INCLUDE__00530__MVI_3405.mp4,market,market,INCLUDE,include_MVI_3405,25.0,3.56,CC-BY-4.0,accepted
+isl_dataset/market/market__ISL500__00387__Market__session131__clip000.mp4,market,market,ISL500,User012,29.583333333333332,4.363,see HF card,accepted
+isl_dataset/market/market__ISL500__00198__Market__session142__clip022.mp4,market,market,ISL500,User005,29.583333333333332,4.082,see HF card,accepted
+isl_dataset/market/market__ISL500__00360__Market__session154__clip005.mp4,market,market,ISL500,User011,29.583333333333332,4.509,see HF card,accepted
+isl_dataset/hello/hello__ISL500__00222__Hello__session107__clip006.mp4,hello,hello,ISL500,User006,29.583333333333332,5.934,see HF card,accepted
+isl_dataset/hello/hello__INCLUDE__00584__MVI_9982.mp4,hello,hello,INCLUDE,include_MVI_9982,25.0,2.04,CC-BY-4.0,accepted
+isl_dataset/hello/hello__INCLUDE__00585__MVI_9983.mp4,hello,hello,INCLUDE,include_MVI_9983,25.0,2.12,CC-BY-4.0,accepted
+isl_dataset/hello/hello__INCLUDE__00583__MVI_9957.mp4,hello,hello,INCLUDE,include_MVI_9957,25.0,3.16,CC-BY-4.0,accepted
+isl_dataset/hello/hello__INCLUDE__00582__MVI_9956.mp4,hello,hello,INCLUDE,include_MVI_9956,25.0,3.04,CC-BY-4.0,accepted
+isl_dataset/hello/hello__ISL500__00384__Hello__session105__clip008.mp4,hello,hello,ISL500,User012,29.583333333333332,3.739,see HF card,accepted
+isl_dataset/hello/hello__INCLUDE__00586__MVI_9984.mp4,hello,hello,INCLUDE,include_MVI_9984,25.0,1.88,CC-BY-4.0,accepted
+isl_dataset/hello/hello__INCLUDE__00572__MVI_0039.mp4,hello,hello,INCLUDE,include_MVI_0039,25.0,2.08,CC-BY-4.0,accepted
+isl_dataset/hello/hello__ISL500__00087__Hello__session101__clip021.mp4,hello,hello,ISL500,User001,29.583333333333332,5.412,see HF card,accepted
+isl_dataset/hello/hello__ISL500__00303__Hello__000001.mp4,hello,hello,ISL500,User009,29.666666666666668,4.449438,see HF card,accepted
+isl_dataset/hello/hello__INCLUDE__00579__MVI_9917.mp4,hello,hello,INCLUDE,include_MVI_9917,25.0,1.96,CC-BY-4.0,accepted
+isl_dataset/hello/hello__INCLUDE__00578__MVI_9916.mp4,hello,hello,INCLUDE,include_MVI_9916,25.0,2.0,CC-BY-4.0,accepted
+isl_dataset/hello/hello__ISL500__00276__Hello__session112__clip010.mp4,hello,hello,ISL500,User008,29.583333333333332,3.347,see HF card,accepted
+isl_dataset/hello/hello__INCLUDE__00566__MVI_0029.mp4,hello,hello,INCLUDE,include_MVI_0029,25.0,2.52,CC-BY-4.0,accepted
+isl_dataset/hello/hello__ISL500__00195__Hello__session152__clip002.mp4,hello,hello,ISL500,User005,29.583333333333332,4.18,see HF card,accepted
+isl_dataset/hello/hello__INCLUDE__00571__MVI_0038.mp4,hello,hello,INCLUDE,include_MVI_0038,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/hello/hello__INCLUDE__00575__MVI_0091.mp4,hello,hello,INCLUDE,include_MVI_0091,25.0,3.2,CC-BY-4.0,accepted
+isl_dataset/hello/hello__INCLUDE__00574__MVI_0090.mp4,hello,hello,INCLUDE,include_MVI_0090,25.0,2.76,CC-BY-4.0,accepted
+isl_dataset/hello/hello__ISL500__00141__Hello__session13__clip003.mp4,hello,hello,ISL500,User003,29.583333333333332,7.648,see HF card,accepted
+isl_dataset/hello/hello__INCLUDE__00569__MVI_0032.mp4,hello,hello,INCLUDE,include_MVI_0032,25.0,2.44,CC-BY-4.0,accepted
+isl_dataset/hello/hello__ISL500__00168__Hello__session106__clip018.mp4,hello,hello,ISL500,User004,29.583333333333332,2.398,see HF card,accepted
+isl_dataset/hello/hello__ISL500__00249__Hello__000001__c545daf6-s115-003_Hello.mp4,hello,hello,ISL500,User007,29.583333333333332,4.833803,see HF card,accepted
+isl_dataset/hello/hello__ISL500__00465__Hello__session102__clip009.mp4,hello,hello,ISL500,User015,29.583333333333332,4.222,see HF card,accepted
+isl_dataset/hello/hello__INCLUDE__00570__MVI_0037.mp4,hello,hello,INCLUDE,include_MVI_0037,25.0,1.96,CC-BY-4.0,accepted
+isl_dataset/hello/hello__INCLUDE__00573__MVI_0089.mp4,hello,hello,INCLUDE,include_MVI_0089,25.0,2.72,CC-BY-4.0,accepted
+isl_dataset/hello/hello__INCLUDE__00567__MVI_0030.mp4,hello,hello,INCLUDE,include_MVI_0030,25.0,2.96,CC-BY-4.0,accepted
+isl_dataset/hello/hello__ISL500__00438__Hello__session166__clip005.mp4,hello,hello,ISL500,User014,29.583333333333332,2.318,see HF card,accepted
+isl_dataset/hello/hello__INCLUDE__00581__MVI_9955.mp4,hello,hello,INCLUDE,include_MVI_9955,25.0,3.36,CC-BY-4.0,accepted
+isl_dataset/hello/hello__INCLUDE__00580__MVI_9954.mp4,hello,hello,INCLUDE,include_MVI_9954,25.0,2.76,CC-BY-4.0,accepted
+isl_dataset/hello/hello__ISL500__00357__Hello__session172__clip006.mp4,hello,hello,ISL500,User011,29.583333333333332,3.048,see HF card,accepted
+isl_dataset/hello/hello__INCLUDE__00577__MVI_9915.mp4,hello,hello,INCLUDE,include_MVI_9915,25.0,2.08,CC-BY-4.0,accepted
+isl_dataset/hello/hello__ISL500__00411__Hello__session238__clip005.mp4,hello,hello,ISL500,User013,29.583333333333332,4.936,see HF card,accepted
+isl_dataset/hello/hello__INCLUDE__00576__MVI_9914.mp4,hello,hello,INCLUDE,include_MVI_9914,25.0,2.12,CC-BY-4.0,accepted
+isl_dataset/hello/hello__INCLUDE__00568__MVI_0031.mp4,hello,hello,INCLUDE,include_MVI_0031,25.0,2.6,CC-BY-4.0,accepted
+isl_dataset/hello/hello__ISL500__00114__Hello__session159__clip015.mp4,hello,hello,ISL500,User002,29.583333333333332,2.294,see HF card,accepted
+isl_dataset/hello/hello__ISL500__00330__Hello__000001.mp4,hello,hello,ISL500,User010,29.583333333333332,5.070423,see HF card,accepted
+isl_dataset/you/you__ISL500__00431__You__session169__clip030.mp4,you,you,ISL500,User013,29.583333333333332,6.12,see HF card,accepted
+isl_dataset/you/you__ISL500__00215__You__session116__clip001.mp4,you,you,ISL500,User005,29.583333333333332,5.256,see HF card,accepted
+isl_dataset/you/you__CISLR__00074__vLfbnZZBph0_1.mp4,you,you,CISLR,relation,25.0,3.0,research (see HF card),accepted
+isl_dataset/you/you__ISL500__00188__You__session110__clip020.mp4,you,you,ISL500,User004,29.583333333333332,2.288,see HF card,accepted
+isl_dataset/you/you__ISL500__00323__You__000001.mp4,you,you,ISL500,User009,29.583333333333332,3.583099,see HF card,accepted
+isl_dataset/you/you__CISLR__00070__nS1xo_n5_sQ_1.mp4,you,you,CISLR,relation,25.0,3.0,research (see HF card),accepted
+isl_dataset/you/you__ISL500__00377__You__session133__clip018.mp4,you,you,ISL500,User011,29.583333333333332,3.78,see HF card,accepted
+isl_dataset/you/you__ISL500__00458__You__session132__clip026.mp4,you,you,ISL500,User014,29.583333333333332,3.428,see HF card,accepted
+isl_dataset/you/you__ISL500__00296__You__000001.mp4,you,you,ISL500,User008,29.583333333333332,2.94,see HF card,accepted
+isl_dataset/you/you__ISL500__00161__You__session111__clip000.mp4,you,you,ISL500,User003,29.583333333333332,5.893,see HF card,accepted
+isl_dataset/you/you__ISL500__00404__You__session213__clip011.mp4,you,you,ISL500,User012,29.583333333333332,3.085,see HF card,accepted
+isl_dataset/you/you__ISL500__00485__You__session123__clip023.mp4,you,you,ISL500,User015,29.583333333333332,5.716,see HF card,accepted
+isl_dataset/you/you__ISL500__00134__You__session140__clip011.mp4,you,you,ISL500,User002,29.583333333333332,4.15,see HF card,accepted
+isl_dataset/you/you__ISL500__00107__You__session117__clip011.mp4,you,you,ISL500,User001,29.583333333333332,5.098,see HF card,accepted
+isl_dataset/you/you__ISL500__00242__You__session106__clip019.mp4,you,you,ISL500,User006,29.583333333333332,5.375,see HF card,accepted
+isl_dataset/you/you__CISLR__00040__QE4UkDB3MyE.mp4,you,you,CISLR,relation,25.0,2.72,research (see HF card),accepted
+isl_dataset/you/you__ISL500__00350__You__000001.mp4,you,you,ISL500,User010,29.583333333333332,4.191549,see HF card,accepted
+isl_dataset/you/you__ISL500__00269__You__000001__c545daf6-s168-010_You.mp4,you,you,ISL500,User007,29.583333333333332,5.171831,see HF card,accepted
+isl_dataset/when/when__CISLR__00069__mPZ37Qlg4B8.mp4,when,when,CISLR,abstract,25.0,2.72,research (see HF card),accepted
+isl_dataset/when/when__ISLRTC_dictionary__00640__When_(For_Days).mp4,when,When_(For_Days),ISLRTC_dictionary,islrtc_dict,25.0,2.72,Government open data / check data.gov.in,Needs Manual Review
+isl_dataset/yes/yes__ISL500__00241__Yes__session112__clip005.mp4,yes,yes,ISL500,User006,29.583333333333332,5.86,see HF card,accepted
+isl_dataset/yes/yes__CISLR__00033__LAT-u9Ww5ZU.mp4,yes,yes,CISLR,comparator,25.0,3.44,research (see HF card),accepted
+isl_dataset/yes/yes__ISL500__00295__Yes__000001.mp4,yes,yes,ISL500,User008,29.583333333333332,3.286,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00322__Yes__000001.mp4,yes,yes,ISL500,User009,29.583333333333332,4.056338,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00268__Yes__000001__c545daf6-s168-008_Yes.mp4,yes,yes,ISL500,User007,29.583333333333332,4.935211,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00214__Yes__session114__clip002.mp4,yes,yes,ISL500,User005,29.583333333333332,5.27,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00106__Yes__session105__clip014.mp4,yes,yes,ISL500,User001,29.583333333333332,5.445,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00430__Yes__session169__clip028.mp4,yes,yes,ISL500,User013,29.583333333333332,3.521,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00484__Yes__session127__clip006.mp4,yes,yes,ISL500,User015,29.583333333333332,4.636,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00376__Yes__session133__clip016.mp4,yes,yes,ISL500,User011,29.583333333333332,4.089,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00403__Yes__session213__clip009.mp4,yes,yes,ISL500,User012,29.583333333333332,3.242,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00160__Yes__session114__clip001.mp4,yes,yes,ISL500,User003,29.583333333333332,5.04,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00457__Yes__session139__clip024.mp4,yes,yes,ISL500,User014,29.583333333333332,2.887,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00187__Yes__session105__clip015.mp4,yes,yes,ISL500,User004,29.583333333333332,2.647,see HF card,accepted
+isl_dataset/yes/yes__CISLR__00034__MXmTYGHWvvE.mp4,yes,yes,CISLR,comparator,25.0,2.92,research (see HF card),accepted
+isl_dataset/yes/yes__ISL500__00349__Yes__000001.mp4,yes,yes,ISL500,User010,29.583333333333332,4.833803,see HF card,accepted
+isl_dataset/yes/yes__ISL500__00133__Yes__session140__clip009.mp4,yes,yes,ISL500,User002,29.583333333333332,5.022,see HF card,accepted
+isl_dataset/where/where__ISL500__00402__Where__session212__clip001.mp4,where,where,ISL500,User012,29.583333333333332,3.307,see HF card,accepted
+isl_dataset/where/where__CISLR__00053__WGwhxNQtfbE_1.mp4,where,where,CISLR,abstract,25.0,3.0,research (see HF card),accepted
+isl_dataset/where/where__ISL500__00159__Where__session131__clip015.mp4,where,where,ISL500,User003,29.583333333333332,6.712,see HF card,accepted
+isl_dataset/where/where__ISL500__00429__Where__session169__clip016.mp4,where,where,ISL500,User013,29.5,4.046,see HF card,accepted
+isl_dataset/where/where__ISL500__00267__Where__000001__c545daf6-s166-018_Where.mp4,where,where,ISL500,User007,29.583333333333332,5.002817,see HF card,accepted
+isl_dataset/where/where__ISL500__00375__Where__session133__clip003.mp4,where,where,ISL500,User011,29.583333333333332,4.493,see HF card,accepted
+isl_dataset/where/where__ISL500__00240__Where__session139__clip036.mp4,where,where,ISL500,User006,29.583333333333332,6.173,see HF card,accepted
+isl_dataset/where/where__ISL500__00321__Where__000001.mp4,where,where,ISL500,User009,29.583333333333332,3.177465,see HF card,accepted
+isl_dataset/where/where__ISL500__00483__Where__session136__clip004.mp4,where,where,ISL500,User015,29.583333333333332,3.737,see HF card,accepted
+isl_dataset/where/where__CISLR__00012__8wgrPnyzpMw.mp4,where,where,CISLR,abstract,25.0,2.48,research (see HF card),accepted
+isl_dataset/where/where__ISL500__00105__Where__session103__clip012.mp4,where,where,ISL500,User001,29.583333333333332,5.698,see HF card,accepted
+isl_dataset/where/where__ISL500__00213__Where__session112__clip000.mp4,where,where,ISL500,User005,29.583333333333332,5.05,see HF card,accepted
+isl_dataset/where/where__ISL500__00294__Where__000001.mp4,where,where,ISL500,User008,29.583333333333332,3.282,see HF card,accepted
+isl_dataset/where/where__ISL500__00348__Where__000001.mp4,where,where,ISL500,User010,29.583333333333332,4.664789,see HF card,accepted
+isl_dataset/where/where__ISL500__00186__Where__session108__clip007.mp4,where,where,ISL500,User004,29.583333333333332,2.963,see HF card,accepted
+isl_dataset/where/where__ISL500__00132__Where__session174__clip001.mp4,where,where,ISL500,User002,29.583333333333332,3.639,see HF card,accepted
+isl_dataset/where/where__ISL500__00456__Where__session145__clip008.mp4,where,where,ISL500,User014,29.583333333333332,3.138,see HF card,accepted
+isl_dataset/school/school__ISL500__00094__School__session103__clip006.mp4,school,school,ISL500,User001,29.583333333333332,5.312,see HF card,accepted
+isl_dataset/school/school__ISL500__00337__School__000001.mp4,school,school,ISL500,User010,29.583333333333332,5.002817,see HF card,accepted
+isl_dataset/school/school__ISL500__00472__School__session111__clip010.mp4,school,school,ISL500,User015,29.583333333333332,4.239,see HF card,accepted
+isl_dataset/school/school__CISLR__00048__T3DNMjNynU0_1.mp4,school,school,CISLR,organisation,25.0,3.0,research (see HF card),accepted
+isl_dataset/school/school__INCLUDE__00497__MVI_3459.mp4,school,school,INCLUDE,include_MVI_3459,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00496__MVI_3458.mp4,school,school,INCLUDE,include_MVI_3458,25.0,2.2,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00499__MVI_3536.mp4,school,school,INCLUDE,include_MVI_3536,25.0,2.12,CC-BY-4.0,accepted
+isl_dataset/school/school__ISL500__00175__School__session104__clip020.mp4,school,school,ISL500,User004,29.583333333333332,2.678,see HF card,accepted
+isl_dataset/school/school__INCLUDE__00500__MVI_3537.mp4,school,school,INCLUDE,include_MVI_3537,25.0,1.72,CC-BY-4.0,accepted
+isl_dataset/school/school__ISL500__00256__School__000001__c545daf6-s152-002_School.mp4,school,school,ISL500,User007,29.583333333333332,4.867606,see HF card,accepted
+isl_dataset/school/school__INCLUDE__00502__MVI_3614.mp4,school,school,INCLUDE,include_MVI_3614,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/school/school__ISL500__00445__School__session108__clip021.mp4,school,school,ISL500,User014,29.583333333333332,3.863,see HF card,accepted
+isl_dataset/school/school__INCLUDE__00486__MVI_3290.mp4,school,school,INCLUDE,include_MVI_3290,25.0,2.88,CC-BY-4.0,accepted
+isl_dataset/school/school__ISL500__00229__School__session107__clip012.mp4,school,school,ISL500,User006,29.583333333333332,5.826,see HF card,accepted
+isl_dataset/school/school__INCLUDE__00487__MVI_3291.mp4,school,school,INCLUDE,include_MVI_3291,25.0,2.76,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00503__MVI_3615.mp4,school,school,INCLUDE,include_MVI_3615,25.0,2.2,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00490__MVI_3371.mp4,school,school,INCLUDE,include_MVI_3371,25.0,3.0,CC-BY-4.0,accepted
+isl_dataset/school/school__ISL500__00202__School__session118__clip013.mp4,school,school,ISL500,User005,29.583333333333332,4.522,see HF card,accepted
+isl_dataset/school/school__ISL500__00418__School__session140__clip002.mp4,school,school,ISL500,User013,29.583333333333332,4.828,see HF card,accepted
+isl_dataset/school/school__ISL500__00283__School__000001.mp4,school,school,ISL500,User008,29.583333333333332,3.404,see HF card,accepted
+isl_dataset/school/school__INCLUDE__00498__MVI_3535.mp4,school,school,INCLUDE,include_MVI_3535,25.0,2.2,CC-BY-4.0,accepted
+isl_dataset/school/school__ISL500__00310__School__000001.mp4,school,school,ISL500,User009,29.583333333333332,4.529577,see HF card,accepted
+isl_dataset/school/school__ISL500__00391__School__session169__clip001.mp4,school,school,ISL500,User012,29.583333333333332,3.819,see HF card,accepted
+isl_dataset/school/school__INCLUDE__00505__MVI_3617.mp4,school,school,INCLUDE,include_MVI_3617,25.0,1.96,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00495__MVI_3457.mp4,school,school,INCLUDE,include_MVI_3457,25.0,2.04,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00504__MVI_3616.mp4,school,school,INCLUDE,include_MVI_3616,25.0,1.84,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00494__MVI_3456.mp4,school,school,INCLUDE,include_MVI_3456,25.0,1.88,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00493__MVI_3374.mp4,school,school,INCLUDE,include_MVI_3374,25.0,2.64,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00488__MVI_3292.mp4,school,school,INCLUDE,include_MVI_3292,25.0,2.6,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00489__MVI_3293.mp4,school,school,INCLUDE,include_MVI_3293,25.0,2.88,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00501__MVI_3538.mp4,school,school,INCLUDE,include_MVI_3538,25.0,2.24,CC-BY-4.0,accepted
+isl_dataset/school/school__INCLUDE__00491__MVI_3372.mp4,school,school,INCLUDE,include_MVI_3372,25.0,2.44,CC-BY-4.0,accepted
+isl_dataset/school/school__ISL500__00121__School__session116__clip001.mp4,school,school,ISL500,User002,29.583333333333332,4.873,see HF card,accepted
+isl_dataset/school/school__ISL500__00364__School__session141__clip003.mp4,school,school,ISL500,User011,29.583333333333332,4.408,see HF card,accepted
+isl_dataset/school/school__INCLUDE__00492__MVI_3373.mp4,school,school,INCLUDE,include_MVI_3373,25.0,2.64,CC-BY-4.0,accepted
+isl_dataset/school/school__ISL500__00148__School__session100__clip010.mp4,school,school,ISL500,User003,29.583333333333332,7.108,see HF card,accepted
+isl_dataset/school/school__CISLR__00038__OvDIlDiFmnU.mp4,school,school,CISLR,organisation,25.0,2.6,research (see HF card),accepted
+isl_dataset/teacher/teacher__ISL500__00261__Teacher__000001__c545daf6-s157-008_Teacher.mp4,teacher,teacher,ISL500,User007,29.583333333333332,4.8,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00288__Teacher__000001.mp4,teacher,teacher,ISL500,User008,29.583333333333332,3.251,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00315__Teacher__000001.mp4,teacher,teacher,ISL500,User009,29.583333333333332,3.71831,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00450__Teacher__session139__clip013.mp4,teacher,teacher,ISL500,User014,29.583333333333332,2.991,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00369__Teacher__session118__clip012.mp4,teacher,teacher,ISL500,User011,29.583333333333332,4.29,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00234__Teacher__session115__clip004.mp4,teacher,teacher,ISL500,User006,29.583333333333332,5.916,see HF card,accepted
+isl_dataset/teacher/teacher__CISLR__00044__Qy_q0sAucuw.mp4,teacher,teacher,CISLR,profession,25.0,4.32,research (see HF card),accepted
+isl_dataset/teacher/teacher__CISLR__00001__-PGXFLhDfS0_1.mp4,teacher,teacher,CISLR,profession,25.0,2.72,research (see HF card),accepted
+isl_dataset/teacher/teacher__ISL500__00207__Teacher__session101__clip005.mp4,teacher,teacher,ISL500,User005,29.583333333333332,5.499,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00180__Teacher__session108__clip024.mp4,teacher,teacher,ISL500,User004,29.583333333333332,3.496,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00126__Teacher__session154__clip020.mp4,teacher,teacher,ISL500,User002,29.583333333333332,2.604,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00477__Teacher__session126__clip026.mp4,teacher,teacher,ISL500,User015,29.583333333333332,5.521,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00099__Teacher__session101__clip005.mp4,teacher,teacher,ISL500,User001,29.583333333333332,5.039,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00396__Teacher__session183__clip000.mp4,teacher,teacher,ISL500,User012,29.583333333333332,3.906,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00153__Teacher__session113__clip020.mp4,teacher,teacher,ISL500,User003,29.583333333333332,4.8,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00423__Teacher__session156__clip004.mp4,teacher,teacher,ISL500,User013,29.0,4.534,see HF card,accepted
+isl_dataset/teacher/teacher__ISL500__00342__Teacher__000001.mp4,teacher,teacher,ISL500,User010,29.583333333333332,4.56338,see HF card,accepted
+isl_dataset/sorry/sorry__CISLR__00049__TiPPYhh323E.mp4,sorry,sorry,CISLR,greeting,25.0,3.44,research (see HF card),accepted
+isl_dataset/sorry/sorry__CISLR__00031__KXnSguJGdN8.mp4,sorry,sorry,CISLR,greeting,25.0,3.4,research (see HF card),accepted
+isl_dataset/sorry/sorry__CISLR__00002__0sE5EMDNsDo.mp4,sorry,sorry,CISLR,greeting,25.0,2.96,research (see HF card),accepted
+isl_dataset/sorry/sorry__ISLRTC_dictionary__00637__Sorry_(Sign_2).mp4,sorry,Sorry_(Sign_2),ISLRTC_dictionary,islrtc_dict,25.0,2.92,Government open data / check data.gov.in,accepted
+isl_dataset/sorry/sorry__ISLRTC_dictionary__00636__Sorry.mp4,sorry,Sorry,ISLRTC_dictionary,islrtc_dict,25.0,3.44,Government open data / check data.gov.in,accepted
+isl_dataset/sorry/sorry__CISLR__00072__v7LOMsrEiVI_1.mp4,sorry,sorry,CISLR,greeting,25.0,3.52,research (see HF card),accepted
+isl_dataset/drink/drink__ISL500__00297__Drink__000001.mp4,drink,drink,ISL500,User009,29.666666666666668,4.550562,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00432__Drink__session111__clip004.mp4,drink,drink,ISL500,User014,29.583333333333332,3.889,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00189__Drink__session121__clip012.mp4,drink,drink,ISL500,User005,29.583333333333332,4.276,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00216__Drink__session152__clip003.mp4,drink,drink,ISL500,User006,29.583333333333332,5.452,see HF card,accepted
+isl_dataset/drink/drink__CISLR__00011__6X8mSzwuKWw_1.mp4,drink,drink,CISLR,action,25.0,2.52,research (see HF card),accepted
+isl_dataset/drink/drink__ISL500__00270__Drink__000001.mp4,drink,drink,ISL500,User008,29.583333333333332,2.84,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00378__Drink__session231__clip006.mp4,drink,drink,ISL500,User012,29.583333333333332,2.952,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00081__Drink__session106__clip016.mp4,drink,drink,ISL500,User001,29.583333333333332,5.052,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00351__Drink__session142__clip028.mp4,drink,drink,ISL500,User011,29.583333333333332,3.488,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00135__Drink__session101__clip004.mp4,drink,drink,ISL500,User003,29.583333333333332,5.659,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00243__Drink__000001__c545daf6-s086-002_Drink.mp4,drink,drink,ISL500,User007,29.583333333333332,5.307042,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00405__Drink__session188__clip007.mp4,drink,drink,ISL500,User013,29.583333333333332,3.479,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00108__Drink__session181__clip010.mp4,drink,drink,ISL500,User002,29.583333333333332,2.545,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00324__Drink__000001.mp4,drink,drink,ISL500,User010,29.583333333333332,5.138028,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00459__Drink__session112__clip002.mp4,drink,drink,ISL500,User015,29.583333333333332,3.452,see HF card,accepted
+isl_dataset/drink/drink__ISL500__00162__Drink__session100__clip019.mp4,drink,drink,ISL500,User004,29.583333333333332,2.689,see HF card,accepted
+isl_dataset/help/help__ISL500__00223__Help__session110__clip001.mp4,help,help,ISL500,User006,29.583333333333332,5.871,see HF card,accepted
+isl_dataset/help/help__ISL500__00142__Help__session136__clip019.mp4,help,help,ISL500,User003,29.583333333333332,5.839,see HF card,accepted
+isl_dataset/help/help__ISL500__00466__Help__session102__clip026.mp4,help,help,ISL500,User015,29.583333333333332,5.32,see HF card,accepted
+isl_dataset/help/help__ISL500__00358__Help__session159__clip001.mp4,help,help,ISL500,User011,29.583333333333332,3.598,see HF card,accepted
+isl_dataset/help/help__ISL500__00412__Help__session230__clip002.mp4,help,help,ISL500,User013,29.583333333333332,5.527,see HF card,accepted
+isl_dataset/help/help__ISL500__00304__Help__000001.mp4,help,help,ISL500,User009,29.666666666666668,4.280899,see HF card,accepted
+isl_dataset/help/help__ISL500__00385__Help__session105__clip009.mp4,help,help,ISL500,User012,29.583333333333332,3.569,see HF card,accepted
+isl_dataset/help/help__CISLR__00018__E91cfQBn8_4_1.mp4,help,help,CISLR,process,30.0,3.0,research (see HF card),accepted
+isl_dataset/help/help__ISL500__00115__Help__session155__clip011.mp4,help,help,ISL500,User002,29.583333333333332,2.824,see HF card,accepted
+isl_dataset/help/help__ISL500__00088__Help__session111__clip022.mp4,help,help,ISL500,User001,29.583333333333332,5.687,see HF card,accepted
+isl_dataset/help/help__ISL500__00196__Help__session144__clip002.mp4,help,help,ISL500,User005,29.583333333333332,4.463,see HF card,accepted
+isl_dataset/help/help__ISL500__00169__Help__session105__clip013.mp4,help,help,ISL500,User004,29.583333333333332,2.692,see HF card,accepted
+isl_dataset/help/help__ISL500__00250__Help__000001__c545daf6-s115-004_Help.mp4,help,help,ISL500,User007,29.583333333333332,5.104225,see HF card,accepted
+isl_dataset/help/help__ISL500__00277__Help__session112__clip030.mp4,help,help,ISL500,User008,29.583333333333332,3.099,see HF card,accepted
+isl_dataset/help/help__ISL500__00331__Help__000001.mp4,help,help,ISL500,User010,29.583333333333332,4.529577,see HF card,accepted
+isl_dataset/help/help__ISL500__00439__Help__session149__clip021.mp4,help,help,ISL500,User014,29.583333333333332,3.294,see HF card,accepted
