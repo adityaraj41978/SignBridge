@@ -1,18 +1,14 @@
 from collections import deque
 import os
 import signal
-import socket
 import threading
 import time
+from types import SimpleNamespace
 import webbrowser
-import cv2
 import numpy as np
 import tensorflow as tf
-import mediapipe as mp
-from mediapipe.tasks import python
-from mediapipe.tasks.python import vision
-from fastapi import FastAPI
-from fastapi.responses import HTMLResponse, StreamingResponse, JSONResponse
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 import uvicorn
 
 from isl_grammar import format_isl_sentence
@@ -20,185 +16,145 @@ from realtime_signbridge_v8 import (
     MODEL_PATH, CLASS_MAP_PATH, PROTO_PATH, HAND_TASK_PATH, POSE_TASK_PATH,
     WINDOW_SIZE, MIN_WINDOW_FRAMES, PREDICT_EVERY_N_FRAMES, CONSENSUS_COUNT,
     COOLDOWN_SECONDS, END_SILENCE_SECONDS,
-    load_id_to_class, load_prototypes, extract_frame_45, draw_overlay,
+    load_id_to_class, load_prototypes, extract_frame_45,
     resample_window_30, has_enough_motion, run_inference
 )
 
-app = FastAPI(title="SignBridge Web")
-stop_event = threading.Event()
+app = FastAPI(title="SignBridge Cloud")
 
-# --- Shared Thread-Safe State ---
-state_lock = threading.Lock()
-latest_jpeg: bytes | None = None
-vocab_list: list[str] = []
-app_state = {
-    "status": "STARTING",
-    "framing": "SHOW SHOULDERS",
-    "candidate": "Loading models...",
-    "glosses": [],
-    "english": "",
-    "history": [],
-    "last_confirmed": "",
-    "event_id": 0,
-    "vocab_count": 0,
-    "calibrated": [],
-}
+# --- Load V8 Keras Model Once at Startup ---
+id_to_class = load_id_to_class(CLASS_MAP_PATH)
+vocab_list = sorted(id_to_class.values())
+base_model = tf.keras.models.load_model(MODEL_PATH)
+dense_layers = [l for l in base_model.layers if isinstance(l, tf.keras.layers.Dense)]
+dual_model = tf.keras.Model(inputs=base_model.inputs, outputs=[base_model.output, dense_layers[-2].output])
+_ = dual_model(np.zeros((1, 30, 96), dtype=np.float32), training=False)
+protos = load_prototypes(PROTO_PATH)
+calibrated_list = list(protos.keys())
+
+# --- Per-Visitor Session Management ---
+sessions_lock = threading.Lock()
+sessions: dict[str, dict] = {}
 
 
-def get_local_ip() -> str:
-    try:
-        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        s.connect(("8.8.8.8", 80))
-        ip = s.getsockname()[0]
-        s.close()
-        return ip
-    except Exception:
-        return "127.0.0.1"
+def get_session(sid: str) -> dict:
+    with sessions_lock:
+        now = time.time()
+        stale = [k for k, v in sessions.items() if now - v["last_seen"] > 900]
+        for k in stale:
+            del sessions[k]
+
+        if sid not in sessions:
+            sessions[sid] = {
+                "lock": threading.Lock(),
+                "window_buf": deque(maxlen=WINDOW_SIZE),
+                "vote_history": deque(maxlen=CONSENSUS_COUNT),
+                "frame_counter": 0,
+                "last_hand_time": 0.0,
+                "cooldown_until": 0.0,
+                "ema_pose": None,
+                "last_seen": now,
+                "state": {
+                    "status": "READY",
+                    "framing": "SHOW SHOULDERS",
+                    "candidate": "Raise hand(s) and sign...",
+                    "glosses": [],
+                    "english": "",
+                    "history": [],
+                    "last_confirmed": "",
+                    "event_id": 0,
+                    "vocab_count": len(id_to_class),
+                    "calibrated": calibrated_list,
+                },
+            }
+        sessions[sid]["last_seen"] = now
+        return sessions[sid]
 
 
-def camera_worker():
-    global latest_jpeg, vocab_list
+def to_mp_results(payload: dict):
+    hands_raw = payload.get("hands") or []
+    handed_raw = payload.get("handedness") or []
+    pose_raw = payload.get("pose")
 
-    id_to_class = load_id_to_class(CLASS_MAP_PATH)
-    vocab_list = sorted(id_to_class.values())
-    base_model = tf.keras.models.load_model(MODEL_PATH)
-    dense_layers = [l for l in base_model.layers if isinstance(l, tf.keras.layers.Dense)]
-    dual_model = tf.keras.Model(inputs=base_model.inputs, outputs=[base_model.output, dense_layers[-2].output])
-    _ = dual_model(np.zeros((1, 30, 96), dtype=np.float32), training=False)
-    protos = load_prototypes(PROTO_PATH)
+    h_landmarks = [[SimpleNamespace(x=pt[0], y=pt[1], z=pt[2]) for pt in hand] for hand in hands_raw]
+    h_handedness = [[SimpleNamespace(category_name=label)] for label in handed_raw]
+    h_res = SimpleNamespace(hand_landmarks=h_landmarks, handedness=h_handedness)
 
-    with state_lock:
-        app_state["status"] = "READY"
-        app_state["candidate"] = "Raise hand(s) and sign..."
-        app_state["vocab_count"] = len(id_to_class)
-        app_state["calibrated"] = list(protos.keys())
+    p_landmarks = [[SimpleNamespace(x=pt[0], y=pt[1], z=pt[2]) for pt in pose_raw]] if pose_raw else []
+    p_res = SimpleNamespace(pose_landmarks=p_landmarks)
+    return h_res, p_res
 
-    hand_lm = vision.HandLandmarker.create_from_options(
-        vision.HandLandmarkerOptions(
-            base_options=python.BaseOptions(model_asset_path=HAND_TASK_PATH),
-            running_mode=vision.RunningMode.VIDEO,
-            num_hands=2,
-            min_hand_detection_confidence=0.5,
-            min_hand_presence_confidence=0.5,
-            min_tracking_confidence=0.5,
-        )
-    )
-    pose_lm = vision.PoseLandmarker.create_from_options(
-        vision.PoseLandmarkerOptions(
-            base_options=python.BaseOptions(model_asset_path=POSE_TASK_PATH),
-            running_mode=vision.RunningMode.VIDEO,
-            num_poses=1,
-            min_pose_detection_confidence=0.5,
-            min_pose_presence_confidence=0.5,
-            min_tracking_confidence=0.5,
-        )
-    )
 
-    cap = cv2.VideoCapture(0)
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-    window_buf: deque[np.ndarray] = deque(maxlen=WINDOW_SIZE)
-    vote_history: deque[str] = deque(maxlen=CONSENSUS_COUNT)
-    frame_counter = 0
-    last_hand_time = 0.0
-    cooldown_until = 0.0
-    ema_pose = None
-    start_time = time.time()
-    last_ts_ms = -1
+@app.get("/models/hand_landmarker.task")
+def serve_hand_model():
+    return FileResponse(HAND_TASK_PATH, media_type="application/octet-stream")
 
-    try:
-        while not stop_event.is_set():
-            ret, frame = cap.read()
-            if not ret:
-                time.sleep(0.02)
-                continue
 
-            rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-            ts_ms = max(last_ts_ms + 1, int((time.time() - start_time) * 1000))
-            last_ts_ms = ts_ms
+@app.get("/models/pose_landmarker_full.task")
+def serve_pose_model():
+    return FileResponse(POSE_TASK_PATH, media_type="application/octet-stream")
 
-            mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
-            h_res = hand_lm.detect_for_video(mp_img, ts_ms)
-            p_res = pose_lm.detect_for_video(mp_img, ts_ms)
 
-            draw_overlay(frame, h_res, p_res)
-            display_frame = cv2.flip(frame, 1)
-            ok, buf = cv2.imencode(".jpg", display_frame, [cv2.IMWRITE_JPEG_QUALITY, 80])
-            if ok:
-                latest_jpeg = buf.tobytes()
+@app.post("/api/landmarks")
+async def process_landmarks(request: Request, sid: str = "default"):
+    payload = await request.json()
+    h_res, p_res = to_mp_results(payload)
 
-            frame_arr, hand_in_zone, sh_width, ema_pose = extract_frame_45(h_res, p_res, ema_pose)
-            now = time.time()
-            confirmed_word = None
-            cand_label = None
+    sess = get_session(sid)
+    with sess["lock"]:
+        frame_arr, hand_in_zone, sh_width, ema_pose = extract_frame_45(h_res, p_res, sess["ema_pose"])
+        sess["ema_pose"] = ema_pose
 
-            if hand_in_zone:
-                last_hand_time = now
-                window_buf.append(frame_arr)
-                frame_counter += 1
+        now = time.time()
+        confirmed_word = None
+        cand_label = None
+        window_buf = sess["window_buf"]
+        vote_history = sess["vote_history"]
 
-                if now >= cooldown_until and len(window_buf) >= MIN_WINDOW_FRAMES and (frame_counter % PREDICT_EVERY_N_FRAMES == 0):
-                    seq_raw = resample_window_30(list(window_buf))
-                    if seq_raw is not None and has_enough_motion(seq_raw):
-                        cand, _, cand_label = run_inference(dual_model, seq_raw, id_to_class, protos)
-                        if cand:
-                            vote_history.append(cand)
-                            if len(vote_history) == CONSENSUS_COUNT and len(set(vote_history)) == 1:
-                                confirmed_word = cand
-                        else:
-                            vote_history.clear()
-            elif len(window_buf) > 0:
-                if now >= cooldown_until and (now - last_hand_time) >= END_SILENCE_SECONDS:
-                    seq_raw = resample_window_30(list(window_buf))
-                    if seq_raw is not None and has_enough_motion(seq_raw):
-                        cand, _, cand_label = run_inference(dual_model, seq_raw, id_to_class, protos)
-                        if cand:
+        if hand_in_zone:
+            sess["last_hand_time"] = now
+            window_buf.append(frame_arr)
+            sess["frame_counter"] += 1
+
+            if now >= sess["cooldown_until"] and len(window_buf) >= MIN_WINDOW_FRAMES and (sess["frame_counter"] % PREDICT_EVERY_N_FRAMES == 0):
+                seq_raw = resample_window_30(list(window_buf))
+                if seq_raw is not None and has_enough_motion(seq_raw):
+                    cand, _, cand_label = run_inference(dual_model, seq_raw, id_to_class, protos)
+                    if cand:
+                        vote_history.append(cand)
+                        if len(vote_history) == CONSENSUS_COUNT and len(set(vote_history)) == 1:
                             confirmed_word = cand
-                    window_buf.clear()
-                    vote_history.clear()
+                    else:
+                        vote_history.clear()
+        elif len(window_buf) > 0:
+            if now >= sess["cooldown_until"] and (now - sess["last_hand_time"]) >= END_SILENCE_SECONDS:
+                seq_raw = resample_window_30(list(window_buf))
+                if seq_raw is not None and has_enough_motion(seq_raw):
+                    cand, _, cand_label = run_inference(dual_model, seq_raw, id_to_class, protos)
+                    if cand:
+                        confirmed_word = cand
+                window_buf.clear()
+                vote_history.clear()
 
-            framing_msg = "FRAMING OK" if 0.12 <= sh_width <= 0.48 else ("SIT BACK SLIGHTLY" if sh_width > 0.48 else "SHOW SHOULDERS")
-            status_str = "COOLDOWN" if now < cooldown_until else ("LISTENING" if hand_in_zone else "READY")
+        framing_msg = "FRAMING OK" if 0.12 <= sh_width <= 0.48 else ("SIT BACK SLIGHTLY" if sh_width > 0.48 else "SHOW SHOULDERS")
+        status_str = "COOLDOWN" if now < sess["cooldown_until"] else ("LISTENING" if hand_in_zone else "READY")
 
-            with state_lock:
-                app_state["status"] = status_str
-                app_state["framing"] = framing_msg
-                if cand_label:
-                    app_state["candidate"] = cand_label
-                if confirmed_word:
-                    app_state["glosses"].append(confirmed_word)
-                    app_state["english"] = format_isl_sentence(app_state["glosses"])
-                    app_state["last_confirmed"] = confirmed_word
-                    app_state["event_id"] += 1
-                    app_state["candidate"] = f"Confirmed: {confirmed_word.upper()}"
-                    window_buf.clear()
-                    vote_history.clear()
-                    cooldown_until = now + COOLDOWN_SECONDS
-    finally:
-        cap.release()
-        hand_lm.close()
-        pose_lm.close()
+        st = sess["state"]
+        st["status"] = status_str
+        st["framing"] = framing_msg
+        if cand_label:
+            st["candidate"] = cand_label
+        if confirmed_word:
+            st["glosses"].append(confirmed_word)
+            st["english"] = format_isl_sentence(st["glosses"])
+            st["last_confirmed"] = confirmed_word
+            st["event_id"] += 1
+            st["candidate"] = f"Confirmed: {confirmed_word.upper()}"
+            window_buf.clear()
+            vote_history.clear()
+            sess["cooldown_until"] = now + COOLDOWN_SECONDS
 
-
-threading.Thread(target=camera_worker, daemon=True).start()
-
-
-def gen_mjpeg():
-    while not stop_event.is_set():
-        if latest_jpeg is not None:
-            yield (b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + latest_jpeg + b"\r\n")
-        time.sleep(0.015)
-
-
-@app.get("/video_feed")
-def video_feed():
-    return StreamingResponse(gen_mjpeg(), media_type="multipart/x-mixed-replace; boundary=frame")
-
-
-@app.get("/api/state")
-def get_state():
-    with state_lock:
-        return JSONResponse(app_state)
+        return JSONResponse(st)
 
 
 @app.get("/api/vocab")
@@ -207,25 +163,27 @@ def get_vocab():
 
 
 @app.post("/api/action/{cmd}")
-def handle_action(cmd: str):
-    with state_lock:
-        if cmd == "undo" and app_state["glosses"]:
-            app_state["glosses"].pop()
-            app_state["english"] = format_isl_sentence(app_state["glosses"])
-            app_state["candidate"] = "Removed last word."
+def handle_action(cmd: str, sid: str = "default"):
+    sess = get_session(sid)
+    with sess["lock"]:
+        st = sess["state"]
+        if cmd == "undo" and st["glosses"]:
+            st["glosses"].pop()
+            st["english"] = format_isl_sentence(st["glosses"])
+            st["candidate"] = "Removed last word."
         elif cmd == "clear":
-            app_state["glosses"].clear()
-            app_state["english"] = ""
-            app_state["candidate"] = "Cleared."
+            st["glosses"].clear()
+            st["english"] = ""
+            st["candidate"] = "Cleared."
         elif cmd == "speak_refresh":
-            spoken = app_state["english"]
+            spoken = st["english"]
             if spoken:
-                app_state["history"] = ([spoken] + app_state["history"])[:8]
-            app_state["glosses"].clear()
-            app_state["english"] = ""
-            app_state["candidate"] = f"Spoke: {spoken}" if spoken else "Nothing to speak."
-            return JSONResponse({"spoken": spoken, **app_state})
-        return JSONResponse(app_state)
+                st["history"] = ([spoken] + st["history"])[:8]
+            st["glosses"].clear()
+            st["english"] = ""
+            st["candidate"] = f"Spoke: {spoken}" if spoken else "Nothing to speak."
+            return JSONResponse({"spoken": spoken, **st})
+        return JSONResponse(st)
 
 
 HTML_PAGE = """<!DOCTYPE html>
@@ -335,12 +293,22 @@ HTML_PAGE = """<!DOCTYPE html>
     .video-stage.is-ready { border-color: rgba(74, 222, 128, 0.45); }
     .video-stage.is-cooldown { border-color: rgba(251, 146, 60, 0.6); }
 
-    .video-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-stage video,
+    .video-stage canvas.overlay-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block; transform: scaleX(-1);
+    }
+    .video-stage canvas.overlay-canvas { pointer-events: none; z-index: 2; }
+
+    .cam-prompt {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: rgba(2, 6, 23, 0.88); text-align: center; padding: 20px; z-index: 5;
+    }
 
     .hud-top {
       position: absolute; top: 12px; left: 12px; right: 12px;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      pointer-events: none;
+      pointer-events: none; z-index: 4;
     }
 
     .hud-pill {
@@ -486,7 +454,7 @@ HTML_PAGE = """<!DOCTYPE html>
     <div class="header-actions">
       <div class="conn-badge">
         <span class="dot" id="connDot"></span>
-        <span id="vocabBadge">Connecting...</span>
+        <span id="vocabBadge">262 Words • V8</span>
       </div>
       <button class="btn-secondary" style="padding:8px 14px;font-size:0.84rem;" onclick="openDict()">
         Dictionary
@@ -497,7 +465,15 @@ HTML_PAGE = """<!DOCTYPE html>
   <main class="workspace">
     <section class="panel">
       <div class="video-stage is-ready" id="videoStage">
-        <img src="/video_feed" alt="Live Webcam Feed" />
+        <video id="camVideo" autoplay playsinline muted></video>
+        <canvas id="overlayCanvas" class="overlay-canvas"></canvas>
+        <div class="cam-prompt" id="camPrompt">
+          <div>
+            <div id="promptTitle" style="font-weight:700;font-size:1.05rem;margin-bottom:8px;">Loading Vision Models...</div>
+            <div id="promptSub" style="color:var(--muted);font-size:0.86rem;margin-bottom:14px;">Initializing browser-side MediaPipe tracking.</div>
+            <button class="btn-primary" id="enableCamBtn" style="display:none;" onclick="startCamera()">Enable Camera</button>
+          </div>
+        </div>
         <div class="hud-top">
           <span class="hud-pill ok" id="statusPill"><span class="pulse-dot"></span><span id="statusText">READY</span></span>
           <span class="hud-pill warn" id="framingPill">SHOW SHOULDERS</span>
@@ -507,7 +483,7 @@ HTML_PAGE = """<!DOCTYPE html>
       <div class="cand-bar">
         <div>
           <div class="cand-label">Live Recognition</div>
-          <div class="cand-value" id="candText">Waiting for camera...</div>
+          <div class="cand-value" id="candText">Initializing models...</div>
         </div>
         <div class="kbd-hints">
           <span class="kbd">S Speak</span>
@@ -597,7 +573,23 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { FilesetResolver, HandLandmarker, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/vision_bundle.mjs";
+
+    const sid = (crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2);
+    const HAND_CONNS = [
+      [0,1],[1,2],[2,3],[3,4],
+      [0,5],[5,6],[6,7],[7,8],
+      [5,9],[9,10],[10,11],[11,12],
+      [9,13],[13,14],[14,15],[15,16],
+      [13,17],[17,18],[18,19],[19,20],
+      [0,17]
+    ];
+
+    let handLandmarker = null;
+    let poseLandmarker = null;
+    let lastVideoTime = -1;
+    let sending = false;
     let lastEventId = 0;
     let allWords = [];
     let calibratedSet = new Set();
@@ -641,9 +633,9 @@ HTML_PAGE = """<!DOCTYPE html>
       window.speechSynthesis.speak(utter);
     }
 
-    function testVoice() { speakText("SignBridge audio is ready."); }
+    window.testVoice = () => speakText("SignBridge audio is ready.");
 
-    async function copySentence() {
+    window.copySentence = async () => {
       if (!currentEnglish) return;
       try {
         await navigator.clipboard.writeText(currentEnglish);
@@ -651,28 +643,28 @@ HTML_PAGE = """<!DOCTYPE html>
         btn.textContent = "Copied!";
         setTimeout(() => { btn.textContent = "Copy"; }, 1200);
       } catch (e) {}
-    }
+    };
 
-    async function openDict() {
+    window.openDict = async () => {
       document.getElementById("dictModal").style.display = "grid";
       if (!allWords.length) {
         const res = await fetch("/api/vocab");
         allWords = (await res.json()).words || [];
       }
-      renderDict();
+      window.renderDict();
       document.getElementById("dictSearch").focus();
-    }
+    };
 
-    function closeDict() { document.getElementById("dictModal").style.display = "none"; }
+    window.closeDict = () => { document.getElementById("dictModal").style.display = "none"; };
 
-    function setDictFilter(mode) {
+    window.setDictFilter = (mode) => {
       dictFilter = mode;
       document.getElementById("tabAll").classList.toggle("active", mode === "all");
       document.getElementById("tabCal").classList.toggle("active", mode === "cal");
-      renderDict();
-    }
+      window.renderDict();
+    };
 
-    function renderDict() {
+    window.renderDict = () => {
       const q = document.getElementById("dictSearch").value.trim().toLowerCase();
       const filtered = allWords.filter(w => {
         if (dictFilter === "cal" && !calibratedSet.has(w)) return false;
@@ -687,7 +679,7 @@ HTML_PAGE = """<!DOCTYPE html>
         const isCal = calibratedSet.has(w);
         return `<span class="word-chip ${isCal ? "cal" : ""}" data-word="${escapeHtml(w)}">${escapeHtml(w)}${isCal ? " ★" : ""}</span>`;
       }).join("");
-    }
+    };
 
     document.getElementById("wordGrid").addEventListener("click", (e) => {
       const chip = e.target.closest(".word-chip");
@@ -699,16 +691,85 @@ HTML_PAGE = """<!DOCTYPE html>
       if (btn) speakText(btn.dataset.speak);
     });
 
-    async function sendAction(cmd) {
-      const res = await fetch(`/api/action/${cmd}`, { method: "POST" });
+    window.sendAction = async (cmd) => {
+      const res = await fetch(`/api/action/${cmd}?sid=${encodeURIComponent(sid)}`, { method: "POST" });
       updateUI(await res.json());
-    }
+    };
 
-    async function speakAndRefresh() {
-      const res = await fetch("/api/action/speak_refresh", { method: "POST" });
+    window.speakAndRefresh = async () => {
+      const res = await fetch(`/api/action/speak_refresh?sid=${encodeURIComponent(sid)}`, { method: "POST" });
       const data = await res.json();
       if (data.spoken) speakText(data.spoken);
       updateUI(data);
+    };
+
+    function drawLocalOverlay(hRes, pRes) {
+      const video = document.getElementById("camVideo");
+      const canvas = document.getElementById("overlayCanvas");
+      const w = video.videoWidth || 640;
+      const h = video.videoHeight || 480;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, w, h);
+
+      // Active signing zone guide (y = 0.85)
+      ctx.save();
+      ctx.setLineDash([8, 6]);
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.85);
+      ctx.lineTo(w, h * 0.85);
+      ctx.stroke();
+      ctx.restore();
+
+      if (pRes && pRes.landmarks && pRes.landmarks.length > 0) {
+        const lm = pRes.landmarks[0];
+        if (lm.length > 12) {
+          // Nose
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.arc(lm[0].x * w, lm[0].y * h, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Shoulders / chest line
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(lm[11].x * w, lm[11].y * h);
+          ctx.lineTo(lm[12].x * w, lm[12].y * h);
+          ctx.stroke();
+
+          ctx.fillStyle = "#38bdf8";
+          [lm[11], lm[12]].forEach((pt) => {
+            ctx.beginPath();
+            ctx.arc(pt.x * w, pt.y * h, 6, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+      }
+
+      if (hRes && hRes.landmarks) {
+        hRes.landmarks.forEach((hand) => {
+          ctx.strokeStyle = "rgba(74, 222, 128, 0.9)";
+          ctx.lineWidth = 2.5;
+          HAND_CONNS.forEach(([a, b]) => {
+            ctx.beginPath();
+            ctx.moveTo(hand[a].x * w, hand[a].y * h);
+            ctx.lineTo(hand[b].x * w, hand[b].y * h);
+            ctx.stroke();
+          });
+          ctx.fillStyle = "#f8fafc";
+          hand.forEach((pt) => {
+            ctx.beginPath();
+            ctx.arc(pt.x * w, pt.y * h, 3.5, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        });
+      }
     }
 
     function updateUI(data) {
@@ -771,27 +832,113 @@ HTML_PAGE = """<!DOCTYPE html>
       }
     }
 
-    async function pollState() {
-      try {
-        const res = await fetch("/api/state");
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        updateUI(await res.json());
-      } catch (e) {
-        document.getElementById("connDot").classList.add("offline");
-      } finally {
-        setTimeout(pollState, 150);
+    async function initMediaPipe() {
+      const vision = await FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision/wasm"
+      );
+
+      for (const delegate of ["GPU", "CPU"]) {
+        try {
+          handLandmarker = await HandLandmarker.createFromOptions(vision, {
+            baseOptions: { modelAssetPath: "/models/hand_landmarker.task", delegate },
+            runningMode: "VIDEO",
+            numHands: 2,
+            minHandDetectionConfidence: 0.5,
+            minHandPresenceConfidence: 0.5,
+            minTrackingConfidence: 0.5
+          });
+          poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
+            baseOptions: { modelAssetPath: "/models/pose_landmarker_full.task", delegate },
+            runningMode: "VIDEO",
+            numPoses: 1,
+            minPoseDetectionConfidence: 0.5,
+            minPosePresenceConfidence: 0.5,
+            minTrackingConfidence: 0.5
+          });
+          break;
+        } catch (err) {
+          if (delegate === "CPU") throw err;
+        }
       }
     }
-    pollState();
+
+    window.startCamera = async () => {
+      const video = document.getElementById("camVideo");
+      const prompt = document.getElementById("camPrompt");
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false
+        });
+        video.srcObject = stream;
+        await video.play();
+        prompt.style.display = "none";
+        document.getElementById("candText").textContent = "Raise hand(s) and sign...";
+        requestAnimationFrame(renderLoop);
+      } catch (err) {
+        document.getElementById("promptTitle").textContent = "Camera Access Needed";
+        document.getElementById("promptSub").textContent = "Allow camera access so SignBridge can recognize your signs.";
+        document.getElementById("enableCamBtn").style.display = "inline-flex";
+      }
+    };
+
+    function sendLandmarks(hRes, pRes) {
+      if (sending) return;
+      sending = true;
+      const hands = (hRes.landmarks || []).map(hand =>
+        hand.map(pt => [Number(pt.x.toFixed(4)), Number(pt.y.toFixed(4)), Number(pt.z.toFixed(4))])
+      );
+      const handedness = (hRes.handedness || []).map(h =>
+        (h[0] && (h[0].categoryName || h[0].displayName)) || "Right"
+      );
+      const pose = (pRes.landmarks && pRes.landmarks[0])
+        ? pRes.landmarks[0].map(pt => [Number(pt.x.toFixed(4)), Number(pt.y.toFixed(4)), Number(pt.z.toFixed(4))])
+        : null;
+
+      fetch(`/api/landmarks?sid=${encodeURIComponent(sid)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hands, handedness, pose })
+      })
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(updateUI)
+        .catch(() => document.getElementById("connDot").classList.add("offline"))
+        .finally(() => { sending = false; });
+    }
+
+    function renderLoop() {
+      const video = document.getElementById("camVideo");
+      if (video.readyState >= 2 && handLandmarker && poseLandmarker) {
+        const nowMs = performance.now();
+        if (nowMs > lastVideoTime) {
+          lastVideoTime = nowMs;
+          const hRes = handLandmarker.detectForVideo(video, nowMs);
+          const pRes = poseLandmarker.detectForVideo(video, nowMs);
+          drawLocalOverlay(hRes, pRes);
+          sendLandmarks(hRes, pRes);
+        }
+      }
+      requestAnimationFrame(renderLoop);
+    }
+
+    (async () => {
+      try {
+        await initMediaPipe();
+        await window.startCamera();
+      } catch (err) {
+        document.getElementById("promptTitle").textContent = "Model Load Error";
+        document.getElementById("promptSub").textContent = String(err);
+      }
+    })();
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeDict(); return; }
+      if (e.key === "Escape") { window.closeDict(); return; }
       if (document.getElementById("dictModal").style.display === "grid") return;
       if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
       const k = e.key.toLowerCase();
-      if (k === "s") speakAndRefresh();
-      else if (k === "z") sendAction("undo");
-      else if (k === "c") sendAction("clear");
+      if (k === "s") window.speakAndRefresh();
+      else if (k === "z") window.sendAction("undo");
+      else if (k === "c") window.sendAction("clear");
     });
   </script>
 </body>
@@ -805,17 +952,14 @@ def index():
 
 
 def handle_exit(sig, frame):
-    stop_event.set()
     os._exit(0)
 
 
 if __name__ == "__main__":
     signal.signal(signal.SIGINT, handle_exit)
-    ip = get_local_ip()
-    print(f"\nSignBridge Web App running at:")
-    print(f"  Mac:   http://127.0.0.1:8000")
-    print(f"  Phone: http://{ip}:8000  (same Wi-Fi)\n")
-    timer = threading.Timer(1.2, lambda: webbrowser.open("http://127.0.0.1:8000"))
-    timer.daemon = True
-    timer.start()
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    port = int(os.environ.get("PORT", 8000))
+    if os.environ.get("SPACE_ID") is None:
+        timer = threading.Timer(1.2, lambda: webbrowser.open(f"http://127.0.0.1:{port}"))
+        timer.daemon = True
+        timer.start()
+    uvicorn.run(app, host="0.0.0.0", port=port)
